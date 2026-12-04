@@ -4,6 +4,8 @@
 
 **一份词表 → 一个 HTML 文件**，双击即开，不用服务器、不用联网、不用装任何东西。
 
+▶ **[在线试玩](https://kiren-claude.github.io/word-fighter-skill/)**（44 词示例）
+
 ![首页](assets/screenshot.jpg)
 
 ## 快速开始
