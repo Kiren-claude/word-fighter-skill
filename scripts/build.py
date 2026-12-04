@@ -95,23 +95,33 @@ def parse_text(text):
     return words
 
 
+def read_text(path):
+    """读文本，UTF-8 失败自动回退 GB18030（Windows 记事本/Excel 导出的中文常见编码）。"""
+    raw = open(path, "rb").read()
+    for enc in ("utf-8-sig", "gb18030"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", "ignore")
+
+
 def parse_file(path):
     ext = os.path.splitext(path)[1].lower()
     if ext == ".docx":
         return parse_text(docx_text(path))
     if ext in (".md", ".markdown", ".txt"):
-        return parse_text(io.open(path, encoding="utf-8", errors="ignore").read())
+        return parse_text(read_text(path))
     if ext == ".csv":
         out = []
-        with io.open(path, encoding="utf-8-sig", errors="ignore", newline="") as f:
-            for row in csv.reader(f):
-                row = [c.strip() for c in row if c and c.strip()]
-                if len(row) >= 2 and EN_ONLY.match(row[0]) and CJK.search(row[1]):
-                    if row[0].lower() not in HEADER_WORDS:
-                        out.append({"en": row[0], "cn": "；".join(row[1:])})
+        for row in csv.reader(io.StringIO(read_text(path))):
+            row = [c.strip() for c in row if c and c.strip()]
+            if len(row) >= 2 and EN_ONLY.match(row[0]) and CJK.search(row[1]):
+                if row[0].lower() not in HEADER_WORDS:
+                    out.append({"en": row[0], "cn": "；".join(row[1:])})
         return out
     if ext == ".json":
-        data = json.loads(io.open(path, encoding="utf-8").read())
+        data = json.loads(read_text(path))
         arr = data if isinstance(data, list) else data.get("items", data.get("words", []))
         out = []
         for x in arr:

@@ -11,12 +11,15 @@
 ## 快速开始
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/Kiren-claude/word-fighter-skill.git
 cd word-fighter-skill
 
+# 先跑一遍示例，确认环境正常（应输出 ✅ 12 个词条）
 python3 scripts/build.py --words examples/wordlist.md --out 单词拳皇.html
-open 单词拳皇.html          # Windows 直接双击
+open 单词拳皇.html          # Windows 双击即可
 ```
+
+生成后**双击打开**，选模式与角色，点「开战」。
 
 换成自己的词表：
 
@@ -37,6 +40,17 @@ python3 scripts/build.py --words 我的词汇表.docx --unit "Unit 3 词汇" \
 
 第一个字段必须是英文，第二个字段含中文即可；表头自动跳过，英文重复自动去重。
 
+## 作为 Agent Skill 安装
+
+```bash
+# Claude Code
+git clone https://github.com/Kiren-claude/word-fighter-skill.git ~/.claude/skills/word-fighter
+
+# 其他支持 SKILL.md 的 agent：整个文件夹放进它的 skills 目录，重启生效
+```
+
+装好后对它说「把这份词表做成单词拳皇」并给出文件路径即可，操作细节见 [SKILL.md](SKILL.md)。
+
 ## 特性
 
 - **10 位英雄 / 40 套招式**：每个技能都有独立动作帧，必杀带全屏特写与粒子演出
@@ -49,10 +63,24 @@ python3 scripts/build.py --words 我的词汇表.docx --unit "Unit 3 词汇" \
 ## 目录
 
 ```
+SKILL.md              Agent 使用说明（工作流 / 验收 / 排错）
 scripts/build.py      词表 → 单文件 HTML（仅标准库）
 templates/game.html   游戏模板，含占位符
-examples/             三种格式的示例词表
+examples/             md / docx / json 三种格式示例词表
+docs/index.html       在线试玩页（构建产物）
 ```
+
+## 常见问题
+
+**词表里有 PDF？** 先另存为 `.docx`，或用 `pdftotext -layout a.pdf a.txt` 转文本，再构建。
+
+**导入条数比预期少？** 多半是 Word 里用了三列表格（单词 / 词性 / 释义），脚本只取前两列。把词性并进释义或删掉该列。
+
+**中文乱码？** 文本文件另存为 UTF-8；GB18030 已自动兼容。
+
+**生成的文件多大？** 约 5.7 MB，全部图片内联，方便单文件转发。
+
+**能改成自己的题库吗？** 能。生成后的 HTML 里点「题库后台」，可直接粘贴录入，或上传 Word / Markdown / CSV / JSON；自定义单元存在浏览器本地。
 
 ## 自定义
 

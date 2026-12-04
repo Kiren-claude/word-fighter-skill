@@ -5,91 +5,160 @@ description: 把一份英语词表（Word .docx / Markdown .md / TXT / CSV / JSO
 
 # 单词拳皇 Word Fighter
 
-把一个词表变成一局「街机对战式」的单词抢答游戏：两名学生同屏，谁先答对谁出招，连对攒满能量放必杀。
+把一份英语词表变成一个「街机对战式」单词抢答游戏：两名学生同屏，谁先答对谁出招，连对攒满能量放必杀。
 
-产物是**一个 HTML 文件**（约 5.7 MB，图片全部内联），双击即开，不依赖网络、服务器或任何构建工具。
+产物是**一个 HTML 文件**（约 5.7 MB，图片全部内联），双击即开，不依赖网络、服务器或构建工具。
 
-## 什么时候用
+## 前置条件
 
-- 老师想把本单元 / 本讲义的词表做成课堂比赛
-- 需要双人同屏 PK、投屏演示、寒假作业配套小游戏
-- 手上只有一份 Word 或 Markdown 词表，不想手动录题
+- Python 3.8+（macOS / Linux 自带；Windows 用 `python` 而不是 `python3`）
+- 不需要 `pip install` 任何东西，不需要联网
+- 仓库完整：`templates/game.html` 必须存在（约 5.7 MB），缺了就无法生成
 
-## 输入
+## 使用流程
 
-| 格式 | 说明 |
-| --- | --- |
-| `.docx` | Word 表格或「英文 中文」段落均可；表格一行一个词 |
-| `.md` | 支持 Markdown 表格、`-` 无序列表、`1.` 有序列表 |
-| `.txt` | 每行 `英文 中文释义`，也支持 `英文|中文` |
-| `.csv` | 两列：`word,meaning`（可带表头） |
-| `.json` | `[{"en":"nervous","cn":"紧张的"}]` 或 `{"items":[...]}` |
+### 第 1 步 · 确认词表
 
-识别规则：第一个字段必须是英文，第二个字段必须含中文；表头行（word / 单词 / english）会自动跳过；重复词条按英文去重。
+问清楚三件事：文件在哪、是哪个单元、游戏标题叫什么。格式支持 `.docx / .md / .txt / .csv / .json`；**PDF 不支持**，先转成 Word 或 Markdown（见「常见文档处理」）。
 
-## 用法
+### 第 2 步 · 先试跑一次（约 10 秒）
 
 ```bash
-# 最简：一份词表 → 一个游戏
-python3 scripts/build.py --words 词汇表.docx --out 单词拳皇.html
-
-# 完整参数
-python3 scripts/build.py \
-  --words Unit1.md Unit2.docx \
-  --title "单词拳皇 · 高一寒假" \
-  --subtitle "高一寒假讲义 · Unit 1–2" \
-  --unit "Unit 1–2 合辑" \
-  --out 单词拳皇_Unit1-2.html
+python3 scripts/build.py --words examples/wordlist.md --out /tmp/word-fighter-test.html
 ```
+
+终端出现 `✅ 12 个词条 → …（5.73 MB）` 说明环境和模板都正常。没有这行就先解决环境问题，不要继续。
+
+### 第 3 步 · 用真实词表构建
+
+```bash
+python3 scripts/build.py \
+  --words "Unit1 词汇.docx" \
+  --unit "Unit 1 · 校园生活" \
+  --subtitle "高一寒假讲义 · Unit 1" \
+  --title "单词拳皇 · Unit 1" \
+  --out "单词拳皇_Unit1.html"
+```
+
+- 多个文件一起传：`--words A.md B.docx`，自动合并、按英文去重
+- 输出文件名带单元名，方便老师区分多份讲义
+- 生成位置就是 `--out` 指定处；给用户的最终产物放用户指定的目录
+
+### 第 4 步 · 核对词条数
+
+```bash
+python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.html --dump-json
+```
+
+会同时导出 `单词拳皇_Unit1.json`。打开数一下条数，和原词表对得上再交付——**这一步能拦住 90% 的格式问题**。
+
+### 第 5 步 · 打开验收
+
+```bash
+open 单词拳皇_Unit1.html        # macOS
+start 单词拳皇_Unit1.html       # Windows
+```
+
+检查四件事：首页「讲义主题」显示的是你设置的单元名；点「开战」能正常出题；点一下题目能朗读英文；页面没有明显裂图。
+
+### 第 6 步 · 交付
+
+把 HTML 文件发给用户，说明「双击用 Chrome / Edge 打开」。不要发模板，也不要发整个仓库。
+
+## 输入格式
+
+| 格式 | 写法 |
+| --- | --- |
+| `.docx` | 两列表格（一行一词），或每段「英文 中文」 |
+| `.md` | 表格 / `-` 列表 / `1.` 列表都行 |
+| `.txt` | 每行 `nervous 紧张的`，也支持 `英文\|中文` |
+| `.csv` | 两列 `word,meaning`，可带表头 |
+| `.json` | `[{"en":"nervous","cn":"紧张的"}]` 或 `{"items":[...]}` |
+
+识别规则：
+
+- 第一列必须是英文，第二列必须含中文，否则该行被跳过
+- 表头行（`word` / `单词` / `english` 等）自动跳过
+- 英文重复的自动去重，保留第一次出现的释义
+- 编码自动识别：UTF-8 优先，失败回退 GB18030（Windows 记事本 / Excel 导出的中文文件可直接用）
+
+## 常见文档处理
+
+| 情况 | 处理 |
+| --- | --- |
+| 只有 PDF | 用 Word 打开另存为 `.docx`，或 `pdftotext -layout x.pdf x.txt` |
+| Word 是扫描件 / 图片 | 先 OCR 成文字，否则解析不到任何词条 |
+| 表格三列：单词 / 词性 / 释义 | 只取前两列，词性会被当成释义；先把词性并进释义，或删掉该列 |
+| 一个词多条释义 | 用中文分号连接：`nervous 紧张的；不安的` |
+| 词表里有例句、页码 | 不影响，解析不到「英文 + 中文」的行会自动跳过 |
+
+## 参数
 
 | 参数 | 默认 | 作用 |
 | --- | --- | --- |
-| `--words` | 必填 | 一个或多个词表文件，自动合并去重 |
+| `--words` | 必填 | 一个或多个词表文件 |
 | `--out` | `单词拳皇.html` | 输出路径 |
 | `--title` | `单词拳皇` | 浏览器标签标题 |
 | `--subtitle` | 双人同屏 · … | 首页标题下的一行说明 |
 | `--unit` | `我的词表` | 题库单元名（显示在「讲义主题」下拉框） |
 | `--template` | `templates/game.html` | 自定义模板 |
-| `--dump-json` | 关 | 同时导出解析后的词表 JSON，便于核对 |
+| `--dump-json` | 关 | 额外导出解析结果，便于核对 |
 
-脚本只依赖 Python 3 标准库，不需要 pip 安装任何东西。
+## 验收清单
 
-## 输出
+- [ ] 终端最后一行是 `✅ N 个词条`，N 与词表条数一致
+- [ ] 产物 ≥ 5.5 MB（明显偏小说明模板没读到）
+- [ ] 双击能打开，首页「讲义主题」是设定的单元名
+- [ ] 点「开战」能出题，题目能朗读
+- [ ] 随便答一题，能看到出招动画与扣血
 
-单个 `.html`，内置：
+## 排错
 
-- 10 位英雄、每人 3 个普攻 + 1 个必杀（40 张逐招式动作帧，WebP 内联）
-- 抢答 / 回合两种模式，英译中 / 中译英 / 自动三种方向，60–220 四档血量
-- 出题自动朗读英文（浏览器 TTS，可在设置里关掉）
-- 必杀技全屏特写、粒子与顿帧演出
-- 题库后台：粘贴批量录题，或直接上传 Word / Markdown / CSV / JSON
-- 自定义题库存在浏览器 localStorage，下次打开还在
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `没有解析到有效词条` | 第一列不是英文，或第二列没有中文 | 打开文件看两列内容；Word 扫描件需先 OCR |
+| `N 个词条` 比预期少很多 | 三列表格把词性当释义；或整段文字没有分行 | 改成两列、一词一行 |
+| `不支持的文件类型` | 传了 PDF / xlsx | 先转 docx / md / csv |
+| `模板不存在` | 没在仓库根目录执行，或模板缺失 | `cd` 到仓库根目录再跑，确认 `templates/game.html` 在 |
+| 生成的页面空白 | 模板被改坏 / 占位符被替换掉 | 重新 `git clone` 一份模板 |
+| 中文乱码 | 文件是少见编码 | 另存为 UTF-8 后重试（GB18030 已自动兼容） |
 
-## 使用建议
+## 课堂上怎么用
 
-- 课堂上用 1920×1080 或 1280×720 投屏；页面在 ≤820px 高度会自动切紧凑版，保证「开战」按钮在首屏
+- 投屏用 1920×1080 或 1280×720；页面在 ≤820px 高度会自动切紧凑版，保证「开战」按钮在首屏
 - 平板竖屏会提示「请横屏使用」，属正常
-- TTS 走浏览器语音，Chrome / Edge 效果最好；Safari 首次需用户点一下页面才能出声
-- 发到班级群时直接发 HTML 文件；微信内置浏览器可能限制下载，建议用浏览器打开
+- 出题朗读走浏览器 TTS，Chrome / Edge 效果最好；Safari 首次需要点一下页面才出声
+- 发班级群直接发 HTML 文件；微信内置浏览器可能限制下载，建议用系统浏览器打开
+
+## 安装
+
+```bash
+# Claude Code
+git clone https://github.com/Kiren-claude/word-fighter-skill.git ~/.claude/skills/word-fighter
+
+# 其他支持 SKILL.md 的 agent：把整个文件夹放进它的 skills 目录，重启即可
+```
 
 ## 目录结构
 
 ```
 .
-├── SKILL.md
+├── SKILL.md                  # 本文件
 ├── README.md
 ├── LICENSE
-├── scripts/build.py          # 词表 → HTML
-├── templates/game.html       # 游戏模板（占位符：__WORD_FIGHTER_UNITS__ 等）
+├── scripts/build.py          # 词表 → HTML（仅标准库）
+├── templates/game.html       # 游戏模板（占位符 __WORD_FIGHTER_UNITS__ 等）
 ├── examples/
-│   ├── wordlist.md
-│   ├── wordlist.docx
-│   └── wordlist.json
-└── assets/screenshot.png
+│   ├── wordlist.md           # 12 词，最小示例
+│   ├── wordlist.docx         # 同样的 12 词，Word 表格
+│   ├── wordlist.json
+│   └── demo-words.md         # 44 词，线上试玩同款
+├── docs/index.html           # GitHub Pages 在线试玩（构建产物）
+└── assets/screenshot.jpg
 ```
 
 ## 注意
 
-- 模板里的英雄立绘与动作帧为 AI 生成素材，随仓库以 MIT 协议提供；若用于商业发行请自行确认素材合规性
-- 单文件已内联全部图片，体积约 5.7 MB；如需更小，可自行压缩 `templates/game.html` 中的 WebP data URL
-- 生成的文件不含任何统计上报，纯本地运行
+- 模板里的英雄立绘与动作帧为 AI 生成素材，随仓库以 MIT 协议提供；商业发行请自行确认素材合规性
+- 单文件已内联全部图片，约 5.7 MB；要更小只能压缩模板里的 WebP data URL
+- 生成的文件纯本地运行，不含任何统计上报
