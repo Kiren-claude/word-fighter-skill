@@ -678,6 +678,34 @@ td.a{color:var(--gold);}
 }
 
 @media (max-height:760px){ .foot-hint{display:none;} .setup-foot{padding-bottom:6px;} .vs-slot{height:110px;} .hero-tile img{height:50px;} }
+/* ===== 导入预览弹层 ===== */
+.modal-mask{position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center;
+  padding:18px; background:rgba(6,3,12,.78);}
+.modal-mask.on{display:flex;}
+.modal{width:min(780px,94vw); max-height:84vh; display:flex; flex-direction:column; overflow:hidden;
+  background:#170D26; border:1px solid #4A2F73; border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.65);}
+.modal-head{padding:14px 18px 8px; display:flex; align-items:baseline; gap:10px; border-bottom:1px solid #33204F;}
+.modal-head h3{margin:0; font-size:16px; color:#FFD98A; letter-spacing:1px;}
+.modal-head span{font-size:12px; color:#A896C9;}
+.modal-tools{display:flex; gap:8px; padding:10px 18px; align-items:center; border-bottom:1px solid #33204F;}
+.modal-tools .spacer{flex:1;}
+.btn-solid{padding:8px 18px; border-radius:6px; border:1px solid #FFC93C; cursor:pointer;
+  background:linear-gradient(180deg,#FFD75E,#FF8A00); color:#2A0B00; font-weight:900; font-size:13px;}
+.btn-solid:active{transform:translateY(1px);}
+.modal-list{overflow:auto; padding:6px 10px 12px;}
+.imp-row{display:grid; grid-template-columns:24px minmax(0,1fr) minmax(0,1.15fr) auto; gap:8px; align-items:center;
+  padding:7px 8px; border-radius:6px; font-size:13px; cursor:pointer;}
+.imp-row:hover{background:rgba(168,85,247,.12);}
+.imp-row.sus{opacity:.6;}
+.imp-en{color:#F6F0FF; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.imp-cn{color:#A896C9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.imp-badge{font-style:normal; font-size:10px; color:#FFB4C0; border:1px solid rgba(255,45,85,.45);
+  border-radius:4px; padding:1px 5px; white-space:nowrap;}
+@media (max-width:640px){
+  .imp-row{grid-template-columns:24px minmax(0,1fr) auto;}
+  .imp-cn{grid-column:2 / 4; font-size:12px;}
+}
+
 </style>
 </head>
 <body>
@@ -897,6 +925,26 @@ td.a{color:var(--gold);}
         </table>
       </div>
       <p class="note">支持 Word(.docx)、Markdown(.md)、TXT、CSV、JSON。词表每行「英文 中文释义」即可；题目每行「题干|答案|干扰1|干扰2|干扰3」。Markdown 表格、有序/无序列表也能直接识别。</p>
+  <!-- 导入预览 -->
+  <div class="modal-mask" id="importModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>导入预览</h3>
+        <span id="importSummary"></span>
+      </div>
+      <div class="modal-tools">
+        <button id="selAllBtn" class="btn-ghost">全选</button>
+        <button id="selWordBtn" class="btn-ghost">只选单词短语</button>
+        <span class="spacer"></span>
+        <button id="cancelImportBtn" class="btn-ghost">取消</button>
+        <button id="okImportBtn" class="btn-solid">确认导入</button>
+      </div>
+      <div class="modal-list" id="importList"></div>
+    </div>
+  </div>
+
+    </div>
+  
     </div>
   </div>
 </section>
@@ -3294,7 +3342,10 @@ function parseLines(text){
     const line=raw.trim(); if(!line) return;
     const p=line.split(/[|｜,，\t]/).map(s=>s.trim()).filter(s=>s!=="");
     if(p.length<2) return;
-    if(/^[A-Za-z][A-Za-z\s\-'.]*$/.test(p[0])) en.push({en:p[0], cn:p[1]});
+    if(/^[A-Za-z][A-Za-z\s\-'.]*$/.test(p[0])){
+      const w=cleanEntry(p[0]);
+      en.push({en:w, cn:p[1], sus:looksSentence(w,p[1])});
+    }
     else txt.push({q:p[0], a:p[1], opts:p.slice(2,5)});
   });
   return {en, txt};
@@ -3315,15 +3366,8 @@ function applyBulk(){
   if(!text.trim()){ alert("请先粘贴题目"); return; }
   const {en,txt}=parseLines(text);
   if(!en.length && !txt.length){ alert("没有解析到有效题目，请检查格式"); return; }
-  let unit=ensureCustom(getUnit(cfg.unitId));
-  let added=0;
-  if(unit.kind==="en"){ unit.items.push(...en); added=en.length; }
-  else { unit.items.push(...txt); added=txt.length; }
-  if(!added){ saveStore(); alert("当前是英语单元，请按「英文单词|中文释义」的格式录入"); return; }
-  saveStore();
-  $("bulkInput").value="";
-  renderUnits(); renderPreview(); renderUnitSelect();
-  alert("已导入 "+added+" 题");
+  const list = getUnit(cfg.unitId).kind==="en" ? en : txt;
+  importItems(list);
 }
 
 /* ---------- Word / Markdown / 纯文本 解析 ---------- */
@@ -3362,6 +3406,9 @@ function splitPair(line){
   return p.length>=2?p:null;
 }
 
+function isPosCell(s){ return /^(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\.?$/i.test(String(s).trim()); }
+function cnOf(p){ return p.slice(1).filter(x=>!isPosCell(x)).join("；"); }
+
 function parseDocText(text){
   const en=[], txt=[];
   String(text).split(/\r?\n/).forEach(raw=>{
@@ -3369,9 +3416,9 @@ function parseDocText(text){
     if(!line) return;
     const p=splitPair(line);
     if(!p) return;
-    const a=p[0], b=p[1];
-    if(/^[A-Za-z][A-Za-z\s'’.\-\/()]*$/.test(a) && /[\u3400-\u9FFF]/.test(b)){
-      en.push({en:a, cn:p.slice(1).join("；")});
+    const a=cleanEntry(p[0]), cn=cnOf(p), b=p[1];
+    if(/^[A-Za-z][A-Za-z\s'’.\-\/()]*$/.test(a) && /[\u3400-\u9FFF]/.test(cn)){
+      en.push({en:a, cn:cn, sus:looksSentence(a,cn)});
     }else if(a && b){
       txt.push({q:a, a:b, opts:p.slice(2,5)});
     }
@@ -3425,11 +3472,49 @@ async function readDocx(file){
     .replace(/&quot;/g,'"').replace(/&apos;/g,"'");
 }
 
+/* ---------- 判断像不像例句 ---------- */
+function cleanEntry(en){
+  return String(en)
+    .replace(/\s+\((n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\.?\)\s*$/i,"")
+    .replace(/\s+(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\.\s*$/i,"")
+    .trim();
+}
+function looksSentence(en,cn){
+  const s=String(en).trim();
+  const words=s.split(/\s+/).filter(Boolean);
+  if(/[.?!;:]$/.test(s) && !/^(mr|mrs|ms|dr|etc)\.$/i.test(s)) return 1;
+  if(/[,;]/.test(s)) return 1;
+  if(words.length>5) return 1;
+  if(/[。！？]/.test(String(cn))) return 1;
+  if(/^[A-Z]/.test(s) && words.length>=3) return 1;
+  return 0;
+}
+
+let PENDING=null;
+function renderReview(){
+  const box=$("importList"); box.innerHTML="";
+  const items=PENDING.items;
+  const bad=items.filter(x=>x.sus).length;
+  const sel=items.filter(x=>x.sel).length;
+  $("importSummary").textContent="识别到 "+items.length+" 条"+(bad?"，其中 "+bad+" 条像例句（已默认取消）":"");
+  $("okImportBtn").textContent="确认导入 "+sel+" 条";
+  items.forEach((x,idx)=>{
+    const row=document.createElement("label");
+    row.className="imp-row"+(x.sus?" sus":"");
+    row.innerHTML='<input type="checkbox" '+(x.sel?"checked":"")+' data-i="'+idx+'">'+
+      '<span class="imp-en">'+esc(x.en||x.q||"")+'</span>'+
+      '<span class="imp-cn">'+esc(x.cn||x.a||"")+'</span>'+
+      (x.sus?'<i class="imp-badge">例句？</i>':"<i></i>");
+    row.querySelector("input").addEventListener("change",e=>{ x.sel=e.target.checked; renderReview(); });
+    box.appendChild(row);
+  });
+}
+function closeReview(){ $("importModal").classList.remove("on"); PENDING=null; }
+
 function importItems(items){
-  if(!items.length){ alert("文件中没有识别到可用题目"); return; }
-  let unit=ensureCustom(getUnit(cfg.unitId));
-  const isEn = !!items[0].en;
-  if(unit.items.length===0 && isEn) unit.kind="en";
+  if(!items || !items.length){ alert("没有识别到可用词条"); return; }
+  const unit=getUnit(cfg.unitId);
+  const isEn=!!items[0].en;
   if(unit.kind==="en" && !isEn){
     alert("当前是英语单元，文件里没识别到「英文 + 中文释义」的词条。\n建议每行写成：nervous 紧张的；不安的");
     return;
@@ -3438,10 +3523,33 @@ function importItems(items){
     alert("当前是综合题单元，文件里是单词表。\n请先新建一个英语单元，或切换到英语单元再导入。");
     return;
   }
-  unit.items.push(...items);
-  saveStore();
-  renderUnits(); renderPreview(); renderUnitSelect();
-  alert("已导入 "+items.length+" 题（当前单元共 "+unit.items.length+" 题）");
+  const exist=new Set(unit.items.map(x=>String(x.en||x.q||"").trim().toLowerCase()));
+  const seen=new Set(), list=[];
+  items.forEach(x=>{
+    const k=String(x.en||x.q||"").trim().toLowerCase();
+    if(!k || exist.has(k) || seen.has(k)) return;
+    seen.add(k);
+    list.push({en:x.en, cn:x.cn, q:x.q, a:x.a, opts:x.opts, sus:x.sus?1:0, sel:!x.sus});
+  });
+  if(!list.length){ alert("没有新词条（可能和当前单元全部重复）"); return; }
+  PENDING={items:list, unitId:cfg.unitId};
+  renderReview();
+  $("importModal").classList.add("on");
+}
+
+function commitReview(){
+  const picked=PENDING.items.filter(x=>x.sel).map(x=>{
+    const o={}; if(x.en!==undefined)o.en=x.en; if(x.cn!==undefined)o.cn=x.cn;
+    if(x.q!==undefined)o.q=x.q; if(x.a!==undefined)o.a=x.a; if(x.opts)o.opts=x.opts;
+    return o;
+  });
+  if(!picked.length){ alert("至少勾选一条再导入"); return; }
+  const unit=ensureCustom(getUnit(PENDING.unitId));
+  unit.items.push(...picked);
+  saveStore(); renderUnits(); renderPreview(); renderUnitSelect();
+  const n=picked.length; closeReview();
+  $("bulkInput").value="";
+  alert("已导入 "+n+" 条（当前单元共 "+unit.items.length+" 条）");
 }
 
 async function handleFile(file){
@@ -3538,6 +3646,12 @@ $("delUnitBtn").addEventListener("click",()=>{
 });
 
 $("applyBulkBtn").addEventListener("click",applyBulk);
+$("selAllBtn").addEventListener("click",()=>{ if(PENDING){PENDING.items.forEach(x=>x.sel=true); renderReview();} });
+$("selWordBtn").addEventListener("click",()=>{ if(PENDING){PENDING.items.forEach(x=>x.sel=!x.sus); renderReview();} });
+$("cancelImportBtn").addEventListener("click",()=>{ PENDING=null; $("importModal").classList.remove("on"); });
+$("okImportBtn").addEventListener("click",commitReview);
+$("importModal").addEventListener("click",e=>{ if(e.target.id==="importModal"){ PENDING=null; $("importModal").classList.remove("on"); } });
+
 $("fileInput").addEventListener("change",e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); e.target.value=""; });
 
 /* ===================== 初始化 ===================== */

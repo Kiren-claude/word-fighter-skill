@@ -25,6 +25,33 @@ from html import unescape
 CJK = re.compile(r"[\u3400-\u9fff]")
 EN_ONLY = re.compile(r"^[A-Za-z][A-Za-z\s'’.\-/()]*$")
 HEADER_WORDS = {"word", "words", "english", "en", "单词", "英文", "词汇", "词条"}
+POS_TAIL = re.compile(r"\s+(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\.\s*$", re.I)
+POS_ONLY = re.compile(r"^(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\.?$", re.I)
+POS_PAREN = re.compile(r"\s*\((?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\.?\)\s*$", re.I)
+
+
+def clean_entry(en):
+    """去掉英文末尾的词性标记：nervous adj. → nervous；take up phr. → take up"""
+    s = POS_PAREN.sub("", en.strip())
+    s = POS_TAIL.sub("", s)
+    return s.strip()
+
+
+def looks_sentence(en, cn):
+    """判断一条是不是例句/句子，而不是单词或短语。"""
+    s = en.strip()
+    words = [w for w in s.split() if w]
+    if re.search(r"[.?!;:]$", s) and not re.match(r"^(mr|mrs|ms|dr|etc)\.$", s, re.I):
+        return True
+    if re.search(r"[,;]", s):
+        return True
+    if len(words) > 5:
+        return True
+    if re.search(r"[。！？]", cn):
+        return True
+    if s[:1].isupper() and len(words) >= 3:
+        return True
+    return False
 
 
 # ---------------------------------------------------------------- docx
@@ -77,7 +104,7 @@ def split_pair(line):
     return p if len(p) >= 2 else None
 
 
-def parse_text(text):
+def parse_text(text, keep_sentences=False, stats=None):
     words = []
     for raw in text.splitlines():
         line = raw.strip()
@@ -86,10 +113,16 @@ def parse_text(text):
         p = split_pair(line)
         if not p:
             continue
-        en, cn = p[0], "；".join(p[1:])
+        en = p[0]
+        cn = "；".join(x for x in p[1:] if not POS_ONLY.match(x.strip()))
         if en.lower() in HEADER_WORDS or en.lower() == "word":
             continue
+        en = clean_entry(en)
         if not EN_ONLY.match(en) or not CJK.search(cn):
+            continue
+        if not keep_sentences and looks_sentence(en, cn):
+            if stats is not None:
+                stats["skipped"] = stats.get("skipped", 0) + 1
             continue
         words.append({"en": en, "cn": cn})
     return words
@@ -106,19 +139,19 @@ def read_text(path):
     return raw.decode("utf-8", "ignore")
 
 
-def parse_file(path):
+def parse_file(path, keep_sentences=False, stats=None):
     ext = os.path.splitext(path)[1].lower()
     if ext == ".docx":
-        return parse_text(docx_text(path))
+        return parse_text(docx_text(path), keep_sentences, stats)
     if ext in (".md", ".markdown", ".txt"):
-        return parse_text(read_text(path))
+        return parse_text(read_text(path), keep_sentences, stats)
     if ext == ".csv":
         out = []
         for row in csv.reader(io.StringIO(read_text(path))):
             row = [c.strip() for c in row if c and c.strip()]
             if len(row) >= 2 and EN_ONLY.match(row[0]) and CJK.search(row[1]):
                 if row[0].lower() not in HEADER_WORDS:
-                    out.append({"en": row[0], "cn": "；".join(row[1:])})
+                    out.append({"en": clean_entry(row[0]), "cn": "；".join(row[1:])})
         return out
     if ext == ".json":
         data = json.loads(read_text(path))
@@ -156,6 +189,7 @@ def main():
     ap.add_argument("--subtitle", default="双人同屏 · 先答对者出招 · 连对攒满必杀", help="首页副标题")
     ap.add_argument("--unit", default="我的词表", help="题库单元名")
     ap.add_argument("--template", default=None, help="自定义模板路径")
+    ap.add_argument("--keep-sentences", action="store_true", help="保留疑似例句（默认自动跳过）")
     ap.add_argument("--dump-json", action="store_true", help="同时输出解析后的词表 JSON")
     args = ap.parse_args()
 
@@ -164,10 +198,13 @@ def main():
     template = io.open(template_path, encoding="utf-8").read()
 
     words = []
+    stats = {"skipped": 0}
     for p in args.words:
-        got = parse_file(p)
+        got = parse_file(p, args.keep_sentences, stats)
         print("  %-40s %4d 条" % (os.path.basename(p), len(got)))
         words.extend(got)
+    if stats["skipped"]:
+        print("  已自动跳过 %d 条疑似例句/句子（要保留请加 --keep-sentences）" % stats["skipped"])
     words = dedupe(words)
     if not words:
         raise SystemExit("没有解析到有效词条。请检查文件格式（每行：英文 中文释义）。")
