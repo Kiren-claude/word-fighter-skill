@@ -71,6 +71,7 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 ```json
 {
   "difference": {
+    "pos": "n",
     "wf": [["adj", "different"], ["v", "differ"]],
     "pl": "differences",
     "cl": [["There is a clear ___ between the two plans.", "difference", "different"]]
@@ -78,9 +79,12 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 }
 ```
 
-- `wf`：同词族，`[词性, 形式]`，词性用 `n / v / adj / adv`
+- `pos`：词条本身的词性（`n / v / adj / adv`），**必填**；没有它就只能靠后缀猜，容易出“同词性转换”
+- `wf`：同词族，`[词性, 形式]`，词性用 `n / v / adj / adv`；只写直接派生，不要写反义词、同词性兄弟词
 - `pl`：复数；不可数名词不要写
 - `cl`：`[含 ___ 的句子, 答案, 括号里给的提示词]`，一句一个数组
+- 生成后务必用开源词典校验一遍：答案必须是真实单词、词性与标注一致；同一个词条同一词性有多个答案（如 excited / exciting）时不要出该词性题；动词加 `-ly` 的假派生（如 tighten → tightly）不要写。
+- 推荐校验源：WordNet（词性、派生关系）、ECDICT（词形、中文释义）。没有词典时，至少用系统词表确认答案不是生造词。
 
 构建时加 `--wordlab wordlab.json`；不加也能正常生成，只是只有中英互译题。
 
