@@ -1674,10 +1674,40 @@ function speakQuestion(q, force){
 
 /* ===================== 出题 ===================== */
 function wlOf(it){ return (typeof WORDLAB!=="undefined" && it && it.en) ? (WORDLAB[String(it.en).toLowerCase()]||null) : null; }
-function hasExt(it){ const wl=wlOf(it); return !!(wl && ((wl.wf&&wl.wf.length)||wl.pl||(wl.cl&&wl.cl.length))); }
-function pickExtType(wl){
+function headPos(w){
+  w=String(w||"").toLowerCase();
+  if(/ly$/.test(w)) return "adv";
+  if(/(tion|sion|ment|ness|ity|ance|ence|ship|dom|ism|ist|er|or)$/.test(w)) return "n";
+  if(/(ous|ful|able|ible|al|ic|ical|ive|less|ary|ent|ant)$/.test(w)) return "adj";
+  if(/(ize|ise|ify|ate|en)$/.test(w)) return "v";
+  if(/ed$/.test(w)) return "adj";
+  if(/ing$/.test(w)) return "adj";
+  return "";
+}
+const BAD_DERIV = new Set([
+  "usable|n|user","realize|adj|real","realize|adv|really","analyst|v|analyze",
+  "artwork|adj|artistic","ashore|n|shore","coating|adj|coated","conservatory|v|conserve",
+  "endangered|n|danger","complex|adv|complexly","responsibility|v|respond",
+  "enable|n|ability","international|n|nation","realistic|v|realize","reality|v|realize"
+]);
+function validDeriv(wl, word){
+  if(!wl || !wl.wf || !wl.wf.length) return [];
+  const w=String(word||"").toLowerCase();
+  const hp = wl.pos || headPos(word);
+  const cnt={};
+  wl.wf.forEach(p=>{ cnt[p[0]]=(cnt[p[0]]||0)+1; });
+  return wl.wf.filter(p=>{
+    if(p[0]===hp) return false;
+    if(cnt[p[0]]>1) return false;
+    if(hp==="v" && /en$/.test(w) && p[0]==="adv") return false;
+    if(BAD_DERIV.has(w+"|"+p[0]+"|"+String(p[1]).toLowerCase())) return false;
+    return true;
+  });
+}
+function hasExt(it){ const wl=wlOf(it); return !!(wl && (validDeriv(wl,it.en).length || wl.pl || (wl.cl&&wl.cl.length))); }
+function pickExtType(wl, word){
   const avail=[];
-  if(wl.wf && wl.wf.length) avail.push("deriv");
+  if(validDeriv(wl,word).length) avail.push("deriv");
   if(wl.pl) avail.push("plural");
   if(wl.cl && wl.cl.length) avail.push("cloze");
   return avail.length ? pick(avail) : null;
@@ -1688,7 +1718,7 @@ function makeQuestion(unit){
   if(unit.kind==="en" && cfg.dir==="auto" && Math.random()<0.4){
     const ext = unit.items.filter(hasExt);
     if(ext.length){
-      const cand = pick(ext), t = pickExtType(wlOf(cand));
+      const cand = pick(ext), t = pickExtType(wlOf(cand), cand.en);
       if(t){ it = cand; forcedType = t; }
     }
   }
@@ -1704,15 +1734,18 @@ function makeQuestion(unit){
       });
       return out;
     };
-    if(type==="deriv" && wl && wl.wf && wl.wf.length){
-      const pair = pick(wl.wf);
+    const derivPairs = validDeriv(wl, it.en);
+    if(type==="deriv" && derivPairs.length){
+      const pair = pick(derivPairs);
       const posCn = ({n:"名词",v:"动词",adj:"形容词",adv:"副词"})[pair[0]] || "对应";
       const ans = pair[1];
+      const famSet = new Set((wl.wf||[]).map(x=>x[1]));
+      famSet.add(String(it.en).toLowerCase());
+      if(wl.pl) famSet.add(wl.pl);
       const pool = [];
-      (wl.wf||[]).forEach(x=>{ if(x[0]===pair[0] && x[1]!==ans) pool.push(x[1]); });
       Object.keys(WORDLAB||{}).forEach(k=>{
         const o=WORDLAB[k]||{};
-        (o.wf||[]).forEach(x=>{ if(x[0]===pair[0] && x[1]!==ans) pool.push(x[1]); });
+        (o.wf||[]).forEach(x=>{ if(x[0]===pair[0] && x[1]!==ans && !famSet.has(x[1])) pool.push(x[1]); });
       });
       const uniq=[...new Set(pool)];
       if(uniq.length>=3) return {stem:it.en+" 的"+posCn+"是？", ans, opts:shuffle([ans,...shuffle(uniq).slice(0,3)]), type, hint:"词性转换"};

@@ -61,6 +61,8 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 | 题型 | 数据字段 | 例子 |
 | --- | --- | --- |
 | 词性转换 | `wf` | difference → different |
+只考直接派生；同词性、同词性多答案、动词加 -ly 的假派生（如 tighten → tightly）会被过滤。
+
 | 名词复数 | `pl` | policy → policies |
 | 语法填空 | `cl` | There is a clear ___ between the two plans.（different）→ difference |
 
