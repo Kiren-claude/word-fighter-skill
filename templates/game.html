@@ -1697,7 +1697,7 @@ function makeQuestion(unit){
         (o.wf||[]).forEach(x=>{ if(x[0]===pair[0] && x[1]!==ans) pool.push(x[1]); });
       });
       const uniq=[...new Set(pool)];
-      if(uniq.length>=3) return {stem:it.en+" 可以派生出下列哪个"+posCn+"？", ans, opts:shuffle([ans,...shuffle(uniq).slice(0,3)]), type, hint:"词性转换"};
+      if(uniq.length>=3) return {stem:"和 "+it.en+" 同词根的"+posCn+"是？", ans, opts:shuffle([ans,...shuffle(uniq).slice(0,3)]), type, hint:"词性转换"};
     }
     if(type==="plural" && wl && wl.pl){
       const ans=wl.pl, pool=[];
