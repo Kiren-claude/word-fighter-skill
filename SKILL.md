@@ -54,6 +54,34 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 
 会同时导出 `单词拳皇_Unit1.json`。打开数一下条数，和原词表对得上再交付——**这一步能拦住 90% 的格式问题**。
 
+### 第 4.5 步 · 拓展题型（可选）
+
+模板除英译中 / 中译英外，还支持三种词形题，**只在「自动」方向下混入**：
+
+| 题型 | 数据字段 | 例子 |
+| --- | --- | --- |
+| 词性转换 | `wf` | difference → different |
+| 名词复数 | `pl` | policy → policies |
+| 语法填空 | `cl` | There is a clear ___ between the two plans.（different）→ difference |
+
+这些答案不在词表里，需要 Agent 按词表生成一份 `wordlab.json`：
+
+```json
+{
+  "difference": {
+    "wf": [["adj", "different"], ["v", "differ"]],
+    "pl": "differences",
+    "cl": [["There is a clear ___ between the two plans.", "difference", "different"]]
+  }
+}
+```
+
+- `wf`：同词族，`[词性, 形式]`，词性用 `n / v / adj / adv`
+- `pl`：复数；不可数名词不要写
+- `cl`：`[含 ___ 的句子, 答案, 括号里给的提示词]`，一句一个数组
+
+构建时加 `--wordlab wordlab.json`；不加也能正常生成，只是只有中英互译题。
+
 ### 第 5 步 · 打开验收
 
 ```bash
@@ -110,6 +138,7 @@ start 单词拳皇_Unit1.html       # Windows
 | `--template` | `templates/game.html` | 自定义模板 |
 | `--keep-sentences` | 关 | 保留被判定为例句的行（默认自动跳过） |
 | `--dump-json` | 关 | 额外导出解析结果，便于核对 |
+| `--wordlab` | 空 | 拓展题型数据 JSON（词性转换 / 复数 / 语法填空） |
 
 ## 验收清单
 
@@ -117,6 +146,7 @@ start 单词拳皇_Unit1.html       # Windows
 - [ ] 产物 ≥ 5.5 MB（明显偏小说明模板没读到）
 - [ ] 双击能打开，首页「讲义主题」是设定的单元名
 - [ ] 点「开战」能出题，题目能朗读
+- [ ] 方向选「自动」，多刷几题能看到词性转换 / 复数 / 语法填空（有 wordlab 时）
 - [ ] 随便答一题，能看到出招动画与扣血
 
 ## 排错

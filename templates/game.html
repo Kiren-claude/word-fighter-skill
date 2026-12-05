@@ -374,6 +374,8 @@ img{display:block; -webkit-user-drag:none;}
   text-shadow:0 0 0 #0B0614,2px 2px 0 #0B0614,0 0 18px rgba(168,85,247,.8);
 }
 .qtext.cn{font-size:clamp(16px,1.95vw,23px);font-size:clamp(21px,2.6vw,30px);}
+.qtext.cn.long{font-size:clamp(15px,1.7vw,21px);line-height:1.5;}
+.dir-tip{margin:7px 0 0;font-size:11px;line-height:1.55;color:rgba(255,255,255,.45);letter-spacing:.3px;}
 .qhint{font-size:9px; letter-spacing:1px; margin-top:0;margin-top:7px; font-size:12px; color:var(--gold); letter-spacing:2px;}
 .spk{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;padding:0;border-radius:50%;border:1px solid rgba(255,201,60,.55);background:rgba(255,201,60,.12);color:#FFD978;font-size:11px;line-height:1;cursor:pointer;vertical-align:middle;transition:transform .12s ease,background .12s ease;}
 .spk:active{transform:scale(.9);background:rgba(255,201,60,.3);}
@@ -774,6 +776,7 @@ td.a{color:var(--gold);}
         <button data-dir="en2cn">英译中</button>
         <button data-dir="cn2en">中译英</button>
       </div>
+      <p class="dir-tip">自动＝互译＋词性转换＋名词复数＋语法填空</p>
     </div>
     <div class="conf-box">
       <label>初始血量</label>
@@ -1328,6 +1331,8 @@ function heroArt(side){
 
 
 
+const WORDLAB = {};
+
 const BUILTINS = __WORD_FIGHTER_UNITS__;
 
 const HIT = 15, COUNTER = 8, ULT = 30, MAX_POWER = 3, QTIME = 12;
@@ -1655,37 +1660,85 @@ function speakQuestion(q, force){
 }
 
 /* ===================== 出题 ===================== */
+function wlOf(it){ return (typeof WORDLAB!=="undefined" && it && it.en) ? (WORDLAB[String(it.en).toLowerCase()]||null) : null; }
+function pickExtended(wl){
+  const t=[["en2cn",30],["cn2en",30]];
+  if(wl && wl.wf && wl.wf.length) t.push(["deriv",16]);
+  if(wl && wl.pl) t.push(["plural",8]);
+  if(wl && wl.cl && wl.cl.length) t.push(["cloze",16]);
+  let total=0; t.forEach(x=>total+=x[1]);
+  let r=Math.random()*total;
+  for(const x of t){ r-=x[1]; if(r<0) return x[0]; }
+  return "en2cn";
+}
 function makeQuestion(unit){
   if(!unit.items.length) return null;
   const it = pick(unit.items);
-  let stem, ans, pool;
   if(unit.kind==="en"){
+    const wl = wlOf(it);
+    const type = cfg.dir==="auto" ? pickExtended(wl) : cfg.dir;
+    const otherForms = (exclude)=>{
+      const out=[];
+      Object.keys(WORDLAB||{}).forEach(k=>{
+        const o=WORDLAB[k]||{};
+        (o.wf||[]).forEach(x=>{ if(x[1]!==exclude) out.push(x[1]); });
+        if(o.pl && o.pl!==exclude) out.push(o.pl);
+      });
+      return out;
+    };
+    if(type==="deriv" && wl && wl.wf && wl.wf.length){
+      const pair = pick(wl.wf);
+      const posCn = ({n:"名词",v:"动词",adj:"形容词",adv:"副词"})[pair[0]] || "对应";
+      const ans = pair[1];
+      const pool = [];
+      (wl.wf||[]).forEach(x=>{ if(x[0]===pair[0] && x[1]!==ans) pool.push(x[1]); });
+      Object.keys(WORDLAB||{}).forEach(k=>{
+        const o=WORDLAB[k]||{};
+        (o.wf||[]).forEach(x=>{ if(x[0]===pair[0] && x[1]!==ans) pool.push(x[1]); });
+      });
+      const uniq=[...new Set(pool)];
+      if(uniq.length>=3) return {stem:it.en+" 可以派生出下列哪个"+posCn+"？", ans, opts:shuffle([ans,...shuffle(uniq).slice(0,3)]), type, hint:"词性转换"};
+    }
+    if(type==="plural" && wl && wl.pl){
+      const ans=wl.pl, pool=[];
+      Object.keys(WORDLAB||{}).forEach(k=>{ const o=WORDLAB[k]||{}; if(o.pl && o.pl!==ans) pool.push(o.pl); });
+      const uniq=[...new Set(pool)];
+      if(uniq.length>=3) return {stem:it.en+" 的复数形式是？", ans, opts:shuffle([ans,...shuffle(uniq).slice(0,3)]), type, hint:"名词复数"};
+    }
+    if(type==="cloze" && wl && wl.cl && wl.cl.length){
+      const c=pick(wl.cl), ans=c[1];
+      const fam=[];
+      (wl.wf||[]).forEach(x=>{ if(x[1]!==ans) fam.push(x[1]); });
+      if(wl.pl && wl.pl!==ans) fam.push(wl.pl);
+      if(it.en!==ans) fam.push(it.en);
+      const famU=[...new Set(fam)];
+      const rest=otherForms(ans).filter(x=>!famU.includes(x));
+      const opts=[ans, ...shuffle(famU).slice(0,2), ...shuffle([...new Set(rest)]).slice(0, 3-Math.min(2,famU.length))];
+      if(new Set(opts).size===4) return {stem:"用正确形式填空："+c[0]+"（"+c[2]+"）", ans, opts:shuffle(opts), type, hint:"语法填空"};
+    }
     const dir = cfg.dir==="auto" ? "en2cn" : cfg.dir;
+    let stem, ans, pool;
     if(dir==="en2cn"){ stem=it.en; ans=it.cn; pool=unit.items.filter(x=>x.cn!==ans).map(x=>x.cn); }
     else { stem=it.cn; ans=it.en; pool=unit.items.filter(x=>x.en!==ans).map(x=>x.en); }
-  }else{
-    stem=it.q; ans=it.a; pool=(it.opts||[]).slice();
-    const extra=unit.items.map(x=>x.a).filter(x=>x!==ans);
-    while(pool.length<3 && extra.length){
-      const c=pick(extra);
-      if(!pool.includes(c)) pool.push(c); else break;
+    if(pool.filter(x=>x&&x!==ans).length < 3){
+      const donors=[];
+      BUILTINS.forEach(u=>{ u.items.forEach(x=>{ if(u.kind==="en"){ donors.push(x.cn); donors.push(x.en); } else if(x.a) donors.push(x.a); if(x.opts) donors.push(...x.opts); }); });
+      pool = pool.concat(shuffle(donors).filter(x=>x && x!==ans && !pool.includes(x)).slice(0, 3-pool.filter(x=>x&&x!==ans).length));
     }
+    const opts = shuffle([ans, ...shuffle([...new Set(pool.filter(x=>x&&x!==ans))]).slice(0,3)]);
+    return {stem, ans, opts, type:dir, hint:dir==="cn2en"?"选出正确的英文":"选出正确的中文释义"};
   }
-  // 池子不足 3 个时，从内置题库借干扰项，保证始终四个选项
+  // 综合题单元
+  const stem=it.q, ans=it.a, pool=(it.opts||[]).slice();
+  const extra=unit.items.map(x=>x.a).filter(x=>x!==ans);
+  while(pool.length<3 && extra.length){ const c=pick(extra); if(!pool.includes(c)) pool.push(c); else break; }
   if(pool.filter(x=>x&&x!==ans).length < 3){
     const donors=[];
-    BUILTINS.forEach(u=>{
-      u.items.forEach(x=>{
-        if(u.kind==="en"){ donors.push(x.cn); donors.push(x.en); }
-        else if(x.a) donors.push(x.a);
-        if(x.opts) donors.push(...x.opts);
-      });
-    });
-    const extra = shuffle(donors).filter(x=>x && x!==ans && !pool.includes(x));
-    pool = pool.concat(extra.slice(0, 3-pool.filter(x=>x&&x!==ans).length));
+    BUILTINS.forEach(u=>{ u.items.forEach(x=>{ if(u.kind==="en"){ donors.push(x.cn); donors.push(x.en); } else if(x.a) donors.push(x.a); if(x.opts) donors.push(...x.opts); }); });
+    const extra2 = shuffle(donors).filter(x=>x && x!==ans && !pool.includes(x));
+    pool = pool.concat(extra2.slice(0, 3-pool.filter(x=>x&&x!==ans).length));
   }
-  const opts = shuffle([ans, ...shuffle([...new Set(pool.filter(x=>x&&x!==ans))]).slice(0,3)]);
-  return {stem, ans, opts};
+  return {stem, ans, opts:shuffle([ans, ...shuffle([...new Set(pool.filter(x=>x&&x!==ans))]).slice(0,3)]), type:"txt", hint:"选出正确答案"};
 }
 
 function newRound(){
@@ -1697,15 +1750,15 @@ function newRound(){
   S.left = QTIME; S.lastTick = null;
 
   const isCJK = /[\u4e00-\u9fa5]/.test(q.stem);
-  const hintTxt = unit.kind==="en"
+  const hintTxt = q.hint || (unit.kind==="en"
       ? (cfg.dir==="cn2en" ? "选出正确的英文" : "选出正确的中文释义")
-      : "选出正确答案";
+      : "选出正确答案");
   const modeTxt = cfg.mode==="blitz" ? "抢答中" : (S.turn===1?"1P 作答":"2P 作答");
   [1,2].forEach(sd=>{
     $("qIndex"+sd).textContent = S.round;
     const tx = $("qText"+sd);
     tx.textContent = q.stem;
-    tx.className = "qtext" + (isCJK && q.stem.length > 9 ? " cn" : "");
+    tx.className = "qtext" + (isCJK ? " cn" : "") + (q.stem.length > 26 ? " long" : "");
     $("qHintTxt"+sd).textContent = hintTxt;
     $("qModeTag"+sd).textContent = modeTxt;
   });

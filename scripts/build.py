@@ -191,6 +191,7 @@ def main():
     ap.add_argument("--template", default=None, help="自定义模板路径")
     ap.add_argument("--keep-sentences", action="store_true", help="保留疑似例句（默认自动跳过）")
     ap.add_argument("--dump-json", action="store_true", help="同时输出解析后的词表 JSON")
+    ap.add_argument("--wordlab", default=None, help="拓展题型数据 JSON（词性转换/复数/语法填空，由 Agent 生成）")
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.abspath(__file__))
@@ -217,6 +218,11 @@ def main():
         "items": words,
         "fixed": True,
     }]
+
+    if args.wordlab:
+        lab = json.load(io.open(args.wordlab, encoding="utf-8"))
+        template = template.replace("const WORDLAB = {};", "const WORDLAB = " + js_json(lab) + ";", 1)
+        print("  拓展题型数据：%d 个词条" % len(lab))
 
     html = (template
             .replace("__WORD_FIGHTER_UNITS__", js_json(units))
