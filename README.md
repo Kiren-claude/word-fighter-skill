@@ -67,7 +67,7 @@ git clone https://github.com/Kiren-claude/word-fighter-skill.git ~/.claude/skill
 - **双人同屏**：抢答（谁快谁出招）与回合（轮流答）两种模式
 - **四种题型**：英译中、中译英、词性转换（difference → different）、名词复数（policy → policies）、语法填空；后三种只在「自动」方向下混入
 - 词性转换只考直接派生：同词性、同词性多答案、动词加 -ly 的假派生会自动过滤
-- **拓展题数据可选**：构建时加 `--wordlab wordlab.json`，由 Agent 按词表生成；不加就只有中英互译
+- **拓展题数据可选**：构建时加 `--wordlab wordlab.json`，由 AI Agent 先查 Datamuse / WordNet / ECDICT 确认词性与派生，再写进题库；游戏运行时零词典请求
 - **出题朗读**：浏览器 TTS 自动读英文单词，可一键关闭
 - **题库后台**：粘贴批量录题，或上传 Word / Markdown / CSV / JSON；自定义单元存在本机
 - **投屏友好**：≤820px 高度自动切紧凑版，1280×720 也能完整显示「开战」

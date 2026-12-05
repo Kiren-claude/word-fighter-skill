@@ -83,8 +83,17 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 - `wf`：同词族，`[词性, 形式]`，词性用 `n / v / adj / adv`；只写直接派生，不要写反义词、同词性兄弟词
 - `pl`：复数；不可数名词不要写
 - `cl`：`[含 ___ 的句子, 答案, 括号里给的提示词]`，一句一个数组
-- 生成后务必用开源词典校验一遍：答案必须是真实单词、词性与标注一致；同一个词条同一词性有多个答案（如 excited / exciting）时不要出该词性题；动词加 `-ly` 的假派生（如 tighten → tightly）不要写。
-- 推荐校验源：WordNet（词性、派生关系）、ECDICT（词形、中文释义）。没有词典时，至少用系统词表确认答案不是生造词。
+- **给 AI Agent 的硬性要求**：`pos`、`wf`、`pl`、`cl` 都是你在「生成题库」阶段查词典得出的，**不是让游戏运行时联网查**。每一条先查后写，查不到就不写。
+  1. `pos`：用 Datamuse 取首要词性（`https://api.datamuse.com/words?sp=<word>&md=p&max=1`）；多词性时取教材语境下的词性。
+  2. `wf`：用 WordNet 查 `derivationally related forms`，只保留**词性不同**的直接派生；同词性兄弟词、反义词、语义跑偏的一律不要。
+  3. 每个派生词都要在 ECDICT 里查得到；查不到就是生造词，删掉。
+  4. `pl` / `cl` 的答案也要在 ECDICT 里确认词形存在；不可数名词不写 `pl`。
+  5. 写完跑 `scripts/audit_wordlab.py`，报错改到 0 再构建。
+- **不要为了凑题量编词**：词典查不到、词性对不上、同词性有多个答案（excited / exciting）、`distinguished→distinguishable`、`tighten→tightly`，都不写。
+
+可直接粘给 AI Agent 的一条指令：
+
+> 你是《单词拳皇》词库生成 Agent。逐个词查 Datamuse / WordNet / ECDICT，确认词性和直接派生后再写 `wordlab.json`；同词性、反义词、生造词、语义跑偏的派生一律不写；最后跑 `scripts/audit_wordlab.py`，0 错误才交付。
 
 生成 `wordlab.json` 后，先跑本 Skill 自带的审计脚本：
 
