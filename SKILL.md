@@ -86,6 +86,19 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 - 生成后务必用开源词典校验一遍：答案必须是真实单词、词性与标注一致；同一个词条同一词性有多个答案（如 excited / exciting）时不要出该词性题；动词加 `-ly` 的假派生（如 tighten → tightly）不要写。
 - 推荐校验源：WordNet（词性、派生关系）、ECDICT（词形、中文释义）。没有词典时，至少用系统词表确认答案不是生造词。
 
+生成 `wordlab.json` 后，先跑本 Skill 自带的审计脚本：
+
+```bash
+# 只做结构、同词性派生、黑名单校验
+python3 scripts/audit_wordlab.py --wordlab wordlab.json
+
+# 再用 ECDICT 校验词形是否真实存在（推荐）
+# ECDICT 开源地址：https://github.com/skywind3000/ECDICT
+python3 scripts/audit_wordlab.py --wordlab wordlab.json --ecdict /path/to/ecdict.csv
+```
+
+脚本会检查：`pos` 是否合法、`wf` 是否跨词性、派生词/复数/语法填空答案是否被 ECDICT 收录、是否命中 `distinguished→distinguishable`、`tighten→tightly` 这类语义黑名单。有错误时退出码为 1，修完再构建。也可以直接审 HTML：`--html 单词拳皇_Unit1.html`。
+
 构建时加 `--wordlab wordlab.json`；不加也能正常生成，只是只有中英互译题。
 
 ### 第 5 步 · 打开验收

@@ -1623,23 +1623,17 @@ const TTS = {
       let done = false;
       const finish = ()=>{ if(!done){ done = true; resolve(); } };
       if(!S.voice || !w){ finish(); return; }
-      if(!("speechSynthesis" in window)){
-        this.fallback(w);
-        setTimeout(finish, Math.max(1200, w.length*150));
-        return;
-      }
       const run = ()=>{
+        let a = null;
+        const guard = setTimeout(finish, Math.max(2500, w.length*220+1200));
+        const ok = ()=>{ clearTimeout(guard); finish(); };
         try{
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(w);
-          u.lang = (this.voice && this.voice.lang) || "en-US";
-          u.rate = 0.9; u.pitch = 1; u.volume = 1;
-          if(this.voice) u.voice = this.voice;
-          u.onend = finish;
-          u.onerror = finish;
-          setTimeout(finish, Math.max(2000, w.length*180+800));
-          window.speechSynthesis.speak(u);
-        }catch(e){ this.fallback(w); setTimeout(finish, Math.max(1200, w.length*150)); }
+          a = new Audio("https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(w)+"&type=1");
+          a.volume = 1;
+          a.onended = ok;
+          a.onerror = ok;
+          a.play().catch(ok);
+        }catch(e){ clearTimeout(guard); finish(); }
       };
       delay ? setTimeout(run, delay) : run();
     });
@@ -1792,11 +1786,44 @@ function makeQuestion(unit){
   return {stem, ans, opts:shuffle([ans, ...shuffle([...new Set(pool.filter(x=>x&&x!==ans))]).slice(0,3)]), type:"txt", hint:"选出正确答案"};
 }
 
-function newRound(){
+function notice(msg){
+  try{
+    const d=document.createElement("div");
+    d.textContent=msg;
+    d.style.cssText="position:fixed;z-index:99999;left:50%;top:18px;transform:translateX(-50%);background:#2a1140;color:#ffd76a;border:1px solid #7a4bd0;border-radius:999px;padding:8px 16px;font:13px/1.4 system-ui;box-shadow:0 6px 24px #0008;pointer-events:none";
+    document.body.appendChild(d);
+    setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },1800);
+  }catch(e){}
+}
+function fallbackQuestion(unit){
+  const items=(unit.items||[]).filter(x=>x && (unit.kind==="en" ? (x.en&&x.cn) : (x.q&&x.a)));
+  const it=items.length?pick(items):null;
+  if(!it) return {stem:"word",ans:"单词",opts:["单词","词语","句子","文章"],type:"en2cn",hint:"选出正确的中文释义"};
+  if(unit.kind==="en"){
+    const ans=it.cn, pool=[];
+    (unit.items||[]).forEach(x=>{ if(x&&x.cn&&x.cn!==ans) pool.push(x.cn); });
+    const opts=[ans,...shuffle([...new Set(pool)]).slice(0,3)];
+    while(opts.length<4) opts.push("—");
+    return {stem:it.en,ans,opts:shuffle(opts),type:"en2cn",hint:"选出正确的中文释义"};
+  }
+  const ans=it.a, pool=[];
+  (unit.items||[]).forEach(x=>{ if(x&&x.a&&x.a!==ans) pool.push(x.a); });
+  const opts=[ans,...shuffle([...new Set(pool)]).slice(0,3)];
+  while(opts.length<4) opts.push("—");
+  return {stem:it.q,ans,opts:shuffle(opts),type:"txt",hint:"选出正确答案"};
+}
+function safeMakeQuestion(unit){
+  try{
+    const q=makeQuestion(unit);
+    if(q && typeof q.stem==="string" && q.stem.trim() && q.ans!=null && Array.isArray(q.opts) && q.opts.length>=4 && q.opts.includes(q.ans)) return q;
+  }catch(e){ console.error("makeQuestion",e); }
+  return fallbackQuestion(unit);
+}
+function newRoundInner(){
   const unit = getUnit(cfg.unitId);
   if(!unit.items.length){ alert("当前题库为空，请先到题库后台录入题目"); go("setup"); return; }
   removeReveal();
-  const q = makeQuestion(unit);
+  const q = safeMakeQuestion(unit);
   S.q = q; S.locked=false; S.round++;
   S.left = (q.type==="cloze" ? QTIME_CLOZE : QTIME); S.lastTick = null;
 
@@ -1819,6 +1846,18 @@ function newRound(){
   applyTurnState();
   speakQuestion(q);
   startTimer();
+  S.errN=0;
+}
+function newRound(){
+  try{ newRoundInner(); }
+  catch(e){
+    console.error("newRound",e);
+    try{ S.locked=false; stopTimer(); }catch(_){}
+    S.errN=(S.errN||0)+1;
+    if(S.errN>5){ notice("页面异常，请刷新后重试"); return; }
+    notice("本题数据异常，已自动跳过");
+    setTimeout(()=>{ if(S.screen==="fight") newRound(); },400);
+  }
 }
 
 function renderOptions(){
@@ -1925,6 +1964,13 @@ function useUlt(side){
   S.locked = true; stopTimer();
   me.power = 0; me.ult++;
   foe.hp = Math.max(0, foe.hp - ULT);
+
+  const ultRound = S.round;
+  setTimeout(()=>{
+    if(S.screen!=="fight" || S.round!==ultRound) return;
+    if(foe.hp<=0){ doKO(); }
+    else{ newRound(); }
+  },2350);
 
   const skipQ = S.q;
   setTimeout(()=>revealAnswer(skipQ), 1080);
