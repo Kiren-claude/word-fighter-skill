@@ -14,92 +14,81 @@
 git clone https://github.com/Kiren-claude/word-fighter-skill.git
 cd word-fighter-skill
 
-# 先跑一遍示例，确认环境正常（应输出 ✅ 12 个词条）
-python3 scripts/build.py --words examples/wordlist.md --out 单词拳皇.html
+# 先跑一遍示例，确认环境正常（应输出 words=12）
+python3 scripts/build.py --data references/example-words.json --out 单词拳皇.html
 open 单词拳皇.html          # Windows 双击即可
 ```
 
-生成后**双击打开**，选模式与角色，点「开战」。
-
-换成自己的词表：
+换成自己的词表（JSON）：
 
 ```bash
-python3 scripts/build.py --words 我的词汇表.docx --unit "Unit 3 词汇" \
-  --title "单词拳皇 · 高二" --out 单词拳皇_Unit3.html
+python3 scripts/build.py --data 我的词汇表.json \
+  --title "单词拳皇 · 高二" \
+  --hub "./译林版整合.html" \
+  --out 单词拳皇_高二.html
 ```
 
-## 导入词表：推荐用 Agent
+`--hub` 控制顶部「🏠 基地」的跳转地址；不放整合页时省略，默认跳到线上基地。
 
-`build.py` 的自动解析能处理规整的两列表格，但**整册书或带例句的讲义**不建议直接丢进去——例句、词性注释容易混进词表。
+## 词表格式
 
-推荐流程：把原始文件交给 AI Agent，让它先整理成「英文 中文释义」的纯词表，再跑 `build.py`。可以直接说：
+支持「册 → 单元 → 词条」结构，也支持扁平数组：
 
-> 帮我把这份词表整理成单词拳皇的格式：每行「英文 中文释义」，去掉例句和词性尾巴
-
-游戏内题库后台也保留了上传 / 粘贴入口，适合小批量补题。
-
-## 支持的词表格式
-
-| 格式 | 写法 |
-| --- | --- |
-| Word `.docx` | 两列表格，或每段「英文 中文」 |
-| Markdown `.md` | 表格 / `-` 列表 / `1.` 列表 |
-| 文本 `.txt` | 每行 `nervous 紧张的` |
-| CSV `.csv` | `word,meaning`，可带表头 |
-| JSON `.json` | `[{"en":"nervous","cn":"紧张的"}]` |
-
-第一个字段必须是英文，第二个字段含中文即可；表头自动跳过，英文重复自动去重。
-
-## 作为 Agent Skill 安装
-
-```bash
-# Claude Code
-git clone https://github.com/Kiren-claude/word-fighter-skill.git ~/.claude/skills/word-fighter
-
-# 其他支持 SKILL.md 的 agent：整个文件夹放进它的 skills 目录，重启生效
+```json
+{
+  "themes": [{
+    "name": "必修一",
+    "lessons": [{
+      "name": "Unit 1 Back to school",
+      "words": [
+        {"en": "potential", "cn": "潜力；潜在的", "pos": "n",
+         "infl": [{"type": "副词", "word": "potentially"}],
+         "cl": [["She has great ___ in music.", "potential", "potential"]]}
+      ]
+    }]
+  }]
+}
 ```
 
-装好后对它说「把这份词表做成单词拳皇」并给出文件路径即可，操作细节见 [SKILL.md](SKILL.md)。
+`infl` 支持 `名词/动词/形容词/副词/复数/过去式/过去分词`，也可以写 `n/v/adj/adv/pl/past/pp`。扁平数组会自动放进「我的词表 / Unit 1」。
 
-## 特性
+## 功能
 
-- **10 位英雄 / 40 套招式**：每个技能都有独立动作帧，必杀带全屏特写与粒子演出
-- **双人同屏**：抢答（谁快谁出招）与回合（轮流答）两种模式
-- **四种题型**：英译中、中译英、词性转换（difference → different）、名词复数（policy → policies）、语法填空；后三种只在「自动」方向下混入
-- 词性转换只考直接派生：同词性、同词性多答案、动词加 -ly 的假派生会自动过滤
-- **拓展题数据可选**：构建时加 `--wordlab wordlab.json`，由 AI Agent 先查 Datamuse / WordNet / ECDICT 确认词性与派生，再写进题库；游戏运行时零词典请求
-- **出题朗读**：浏览器 TTS 自动读英文单词，可一键关闭
-- **题库后台**：粘贴批量录题，或上传 Word / Markdown / CSV / JSON；自定义单元存在本机
-- **投屏友好**：≤820px 高度自动切紧凑版，1280×720 也能完整显示「开战」
+- 单人闯关：学生 VS AI，三档难度。
+- 双人同屏：左右答题板，先答对先出招。
+- 七种题型：英译中、中译英、词性转换、复数、过去式、过去分词、语法填空。
+- 三档在线排行榜，断网退化为本机榜。
+- **AI 出题**：右下角「⚡ AI 出题」，支持硅基流动、智谱、百度千帆、本地模拟或自定义 OpenAI 兼容接口；API Key 只存本机浏览器。
+- **基地入口**：顶部「🏠 基地」由 `--hub` 控制。
 
 ## 目录
 
 ```
-SKILL.md              Agent 使用说明（工作流 / 验收 / 排错）
-scripts/build.py      词表 → 单文件 HTML（仅标准库）
-templates/game.html   游戏模板，含占位符
-examples/             md / docx / json 三种格式示例词表
-docs/index.html       在线试玩页（构建产物）
+word-fighter-skill/
+├── SKILL.md
+├── scripts/build.py
+├── assets/word-king.template.html
+├── references/example-words.json
+├── examples/
+└── dist/
 ```
 
-## 常见问题
+`templates/game.html` 是旧版构建器遗留文件，不再被当前 `scripts/build.py` 使用。
 
-**词表里有 PDF？** 先另存为 `.docx`，或用 `pdftotext -layout a.pdf a.txt` 转文本，再构建。
+## 验收
 
-**导入条数比预期少？** 多半是 Word 里用了三列表格（单词 / 词性 / 释义），脚本只取前两列。把词性并进释义或删掉该列。
+```bash
+python3 scripts/build.py --data references/example-words.json --out /tmp/单词拳皇_示例.html
+```
 
-**中文乱码？** 文本文件另存为 UTF-8；GB18030 已自动兼容。
+终端应输出 `built ... themes=1 units=1 words=12`。打开 HTML 后检查：首页两个模式、选关页、答对出招、答错掉血、顶部基地、右下角 AI 出题弹窗。
 
-**生成的文件多大？** 约 5.7 MB，全部图片内联，方便单文件转发。
+## 排错
 
-**能改成自己的题库吗？** 能。生成后的 HTML 里点「题库后台」，可直接粘贴录入，或上传 Word / Markdown / CSV / JSON；自定义单元存在浏览器本地。
-
-## 自定义
-
-- 改默认血量 / 模式：编辑 `templates/game.html` 里的 `const cfg`
-- 改配色：搜索 `--gold` `--purple` 等 CSS 变量
-- 加英雄：在 `HEROES`、`ARTS`、`FIGFRAMES` 中按现有结构追加
-
-## License
-
-MIT
+| 现象 | 处理 |
+| --- | --- |
+| `template does not contain const WORDLAB` | 使用默认 `assets/word-king.template.html` |
+| `no valid words after cleaning` | 检查 `en` 以字母开头、`cn` 非空 |
+| 某单元没有词形题 | 补 `infl` 的复数 / 过去式 / 过去分词 |
+| 基地按钮 404 | 线上用默认地址；本地传 `./译林版整合.html` |
+| 旧 `--words` 命令报错 | 当前构建器改用 `--data`，词表先转成 JSON |
