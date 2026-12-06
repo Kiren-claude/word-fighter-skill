@@ -172,6 +172,7 @@ def build(data: Any, template: str, title: str, hub: str) -> tuple[str, dict[str
     if hub:
         out = out.replace("./译林版整合.html", hub)
         out = out.replace("https://4mfh55wbxs1ku.doubao.link/app/app_17keann35e6", hub)
+    out = re.sub(r'<base\s+href="[^"]*">', '<base href="./">', out, count=1)
     stats = {"themes": len(themes), "units": len(units), "words": word_count, "wordlab": len(lab), "with_plural": sum(1 for v in lab.values() if v["plural_ok"]), "with_past": sum(1 for v in lab.values() if v["past"]), "with_cloze": sum(1 for v in lab.values() if v["cl"])}
     return out, stats
 
