@@ -1,0 +1,26 @@
+{
+  "themes": [
+    {
+      "name": "示例词表",
+      "lessons": [
+        {
+          "name": "Unit 1",
+          "words": [
+            {"en": "potential", "cn": "潜力；潜在的", "pos": "n", "infl": [{"type": "副词", "word": "potentially"}], "cl": [["She has great ___ in music.", "potential", "potential"]]},
+            {"en": "acquire", "cn": "获得；学到", "pos": "v", "infl": [{"type": "名词", "word": "acquisition"}, {"type": "过去式", "word": "acquired"}, {"type": "过去分词", "word": "acquired"}]},
+            {"en": "challenge", "cn": "挑战；质疑", "pos": "n", "infl": [{"type": "复数", "word": "challenges"}, {"type": "形容词", "word": "challenging"}]},
+            {"en": "improve", "cn": "改善；提高", "pos": "v", "infl": [{"type": "名词", "word": "improvement"}, {"type": "过去式", "word": "improved"}, {"type": "过去分词", "word": "improved"}], "cl": [["His English has ___ a lot.", "improved", "improve"]]},
+            {"en": "confident", "cn": "自信的", "pos": "adj", "infl": [{"type": "名词", "word": "confidence"}, {"type": "副词", "word": "confidently"}]},
+            {"en": "respond", "cn": "回应；反应", "pos": "v", "infl": [{"type": "名词", "word": "response"}, {"type": "过去式", "word": "responded"}, {"type": "过去分词", "word": "responded"}]},
+            {"en": "benefit", "cn": "益处；受益", "pos": "n", "infl": [{"type": "复数", "word": "benefits"}, {"type": "形容词", "word": "beneficial"}]},
+            {"en": "create", "cn": "创造", "pos": "v", "infl": [{"type": "名词", "word": "creation"}, {"type": "形容词", "word": "creative"}, {"type": "过去式", "word": "created"}, {"type": "过去分词", "word": "created"}]},
+            {"en": "environment", "cn": "环境", "pos": "n", "infl": [{"type": "复数", "word": "environments"}, {"type": "形容词", "word": "environmental"}]},
+            {"en": "require", "cn": "需要；要求", "pos": "v", "infl": [{"type": "名词", "word": "requirement"}, {"type": "过去式", "word": "required"}, {"type": "过去分词", "word": "required"}]},
+            {"en": "success", "cn": "成功", "pos": "n", "infl": [{"type": "形容词", "word": "successful"}, {"type": "副词", "word": "successfully"}]},
+            {"en": "vary", "cn": "变化；不同", "pos": "v", "infl": [{"type": "名词", "word": "variety"}, {"type": "形容词", "word": "various"}, {"type": "过去式", "word": "varied"}, {"type": "过去分词", "word": "varied"}]}
+          ]
+        }
+      ]
+    }
+  ]
+}
