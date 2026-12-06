@@ -183,11 +183,13 @@ def js_json(obj):
 
 def main():
     ap = argparse.ArgumentParser(description="单词拳皇 · 词表生成单文件 HTML")
-    ap.add_argument("--words", nargs="+", required=True, help="词表文件，可多个")
+    ap.add_argument("--words", nargs="+", help="词表文件，可多个")
+    ap.add_argument("--units-json", default=None, help="单元数组 JSON（多主题/整册），与 --words 二选一")
     ap.add_argument("--out", default="单词拳皇.html", help="输出 HTML 路径")
     ap.add_argument("--title", default="单词拳皇", help="浏览器标签标题")
     ap.add_argument("--subtitle", default="双人同屏 · 先答对者出招 · 连对攒满必杀", help="首页副标题")
     ap.add_argument("--unit", default="我的词表", help="题库单元名")
+    ap.add_argument("--book", default="", help="题库/主题分组名")
     ap.add_argument("--template", default=None, help="自定义模板路径")
     ap.add_argument("--keep-sentences", action="store_true", help="保留疑似例句（默认自动跳过）")
     ap.add_argument("--dump-json", action="store_true", help="同时输出解析后的词表 JSON")
@@ -200,24 +202,52 @@ def main():
 
     words = []
     stats = {"skipped": 0}
-    for p in args.words:
-        got = parse_file(p, args.keep_sentences, stats)
-        print("  %-40s %4d 条" % (os.path.basename(p), len(got)))
-        words.extend(got)
-    if stats["skipped"]:
-        print("  已自动跳过 %d 条疑似例句/句子（要保留请加 --keep-sentences）" % stats["skipped"])
-    words = dedupe(words)
-    if not words:
-        raise SystemExit("没有解析到有效词条。请检查文件格式（每行：英文 中文释义）。")
-
-    units = [{
-        "id": "u1",
-        "name": args.unit,
-        "subject": "英语",
-        "kind": "en",
-        "items": words,
-        "fixed": True,
-    }]
+    units = []
+    if args.units_json:
+        raw = json.load(io.open(args.units_json, encoding="utf-8"))
+        if not isinstance(raw, list) or not raw:
+            raise SystemExit("--units-json 必须是非空数组")
+        for i, u in enumerate(raw):
+            items = dedupe([{"en": str(x.get("en", "")).strip(), "cn": str(x.get("cn", "")).strip()}
+                            for x in (u.get("items") or []) if x.get("en") and x.get("cn")])
+            if not items:
+                continue
+            units.append({
+                "id": u.get("id") or ("u%d" % (i + 1)),
+                "name": u.get("name") or args.unit,
+                "subject": u.get("subject") or "英语",
+                "kind": u.get("kind") or "en",
+                "book": u.get("book") or args.book or "",
+                "items": items,
+                "fixed": bool(u.get("fixed", True)),
+            })
+            if u.get("desc"):
+                units[-1]["desc"] = str(u["desc"]).strip()
+        if not units:
+            raise SystemExit("--units-json 中没有有效词条")
+        words = [x for u in units for x in u["items"]]
+        print("  单元 JSON：%d 个单元 / %d 个词条" % (len(units), len(words)))
+    else:
+        if not args.words:
+            raise SystemExit("需要 --words 或 --units-json")
+        for p in args.words:
+            got = parse_file(p, args.keep_sentences, stats)
+            print("  %-40s %4d 条" % (os.path.basename(p), len(got)))
+            words.extend(got)
+        if stats["skipped"]:
+            print("  已自动跳过 %d 条疑似例句/句子（要保留请加 --keep-sentences）" % stats["skipped"])
+        words = dedupe(words)
+        if not words:
+            raise SystemExit("没有解析到有效词条。请检查文件格式（每行：英文 中文释义）。")
+        units = [{
+            "id": "u1",
+            "name": args.unit,
+            "subject": "英语",
+            "kind": "en",
+            "book": args.book,
+            "items": words,
+            "fixed": True,
+        }]
 
     if args.wordlab:
         lab = json.load(io.open(args.wordlab, encoding="utf-8"))
@@ -233,7 +263,7 @@ def main():
         f.write(html)
 
     size = os.path.getsize(args.out) / 1024.0 / 1024.0
-    print("✅ %d 个词条 → %s（%.2f MB）" % (len(words), args.out, size))
+    print("✅ %d 个词条 / %d 个单元 → %s（%.2f MB）" % (len(words), len(units), args.out, size))
 
     if args.dump_json:
         jp = os.path.splitext(args.out)[0] + ".json"

@@ -1,0 +1,1526 @@
+[
+ {
+  "id": "h1-t1-u1",
+  "name": "Unit 1 · 一般现在时 · 现在进行时",
+  "desc": "开学分班：被拆散的好朋友",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题一 · 校园与成长",
+  "fixed": true,
+  "items": [
+   {
+    "en": "nervous",
+    "cn": "紧张的；不安的"
+   },
+   {
+    "en": "former",
+    "cn": "以前的；前任的"
+   },
+   {
+    "en": "shuffle",
+    "cn": "打乱；重新洗牌"
+   },
+   {
+    "en": "populated",
+    "cn": "人口稠密的"
+   },
+   {
+    "en": "encourage",
+    "cn": "鼓励；促进"
+   },
+   {
+    "en": "actively",
+    "cn": "积极地；主动地"
+   },
+   {
+    "en": "blunder",
+    "cn": "愚蠢的错误"
+   },
+   {
+    "en": "primary",
+    "cn": "初级的；小学的"
+   },
+   {
+    "en": "grade",
+    "cn": "年级"
+   },
+   {
+    "en": "separate",
+    "cn": "分开；隔开"
+   },
+   {
+    "en": "cruel",
+    "cn": "残忍的；冷酷的"
+   },
+   {
+    "en": "cause",
+    "cn": "原因；理由"
+   },
+   {
+    "en": "realize",
+    "cn": "意识到；认识到"
+   },
+   {
+    "en": "responsibility",
+    "cn": "责任"
+   },
+   {
+    "en": "provide",
+    "cn": "提供"
+   },
+   {
+    "en": "comfortable",
+    "cn": "舒适的"
+   },
+   {
+    "en": "environment",
+    "cn": "环境"
+   },
+   {
+    "en": "result",
+    "cn": "结果；后果"
+   },
+   {
+    "en": "rethink",
+    "cn": "重新考虑"
+   },
+   {
+    "en": "classmate",
+    "cn": "同班同学"
+   },
+   {
+    "en": "explain",
+    "cn": "解释；说明"
+   },
+   {
+    "en": "wonderful",
+    "cn": "极好的；美妙的"
+   },
+   {
+    "en": "pretty",
+    "cn": "相当；颇"
+   },
+   {
+    "en": "place",
+    "cn": "安置；安排"
+   },
+   {
+    "en": "practice",
+    "cn": "做法；惯例"
+   },
+   {
+    "en": "shake things up",
+    "cn": "打乱现状；做出改变"
+   },
+   {
+    "en": "all the way through",
+    "cn": "自始至终；一直"
+   },
+   {
+    "en": "without good cause",
+    "cn": "没有正当理由"
+   },
+   {
+    "en": "part of one’s responsibility",
+    "cn": "某人的职责之一"
+   }
+  ]
+ },
+ {
+  "id": "h1-t1-u2",
+  "name": "Unit 2 · 一般过去时 · 过去进行时",
+  "desc": "接力赛上的那一秒",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题一 · 校园与成长",
+  "fixed": true,
+  "items": [
+   {
+    "en": "coach",
+    "cn": "教练"
+   },
+   {
+    "en": "critical",
+    "cn": "关键的；至关重要的"
+   },
+   {
+    "en": "baton",
+    "cn": "接力棒"
+   },
+   {
+    "en": "terribly",
+    "cn": "糟糕地；非常"
+   },
+   {
+    "en": "beyond",
+    "cn": "超出；越过"
+   },
+   {
+    "en": "confident",
+    "cn": "自信的"
+   },
+   {
+    "en": "medal",
+    "cn": "奖牌"
+   },
+   {
+    "en": "perfect",
+    "cn": "使完美；完善"
+   },
+   {
+    "en": "reaction",
+    "cn": "反应"
+   },
+   {
+    "en": "accurate",
+    "cn": "准确的；精确的"
+   },
+   {
+    "en": "sprint",
+    "cn": "冲刺；全速跑"
+   },
+   {
+    "en": "sweaty",
+    "cn": "出汗的；湿漉漉的"
+   },
+   {
+    "en": "palm",
+    "cn": "手掌；掌心"
+   },
+   {
+    "en": "promise",
+    "cn": "承诺；保证"
+   },
+   {
+    "en": "corner",
+    "cn": "拐角；弯道"
+   },
+   {
+    "en": "cheer",
+    "cn": "欢呼；加油"
+   },
+   {
+    "en": "spectator",
+    "cn": "观众"
+   },
+   {
+    "en": "nervous",
+    "cn": "紧张的"
+   },
+   {
+    "en": "distance",
+    "cn": "距离；远处"
+   },
+   {
+    "en": "yell",
+    "cn": "大喊；叫喊"
+   },
+   {
+    "en": "official",
+    "cn": "裁判；官员"
+   },
+   {
+    "en": "realize",
+    "cn": "意识到"
+   },
+   {
+    "en": "improve",
+    "cn": "提高；改善"
+   },
+   {
+    "en": "speed",
+    "cn": "速度"
+   },
+   {
+    "en": "teamwork",
+    "cn": "团队合作"
+   },
+   {
+    "en": "take part in",
+    "cn": "参加"
+   },
+   {
+    "en": "work as a team",
+    "cn": "团队协作"
+   },
+   {
+    "en": "go beyond",
+    "cn": "越过；超出"
+   },
+   {
+    "en": "hold out",
+    "cn": "伸出；递出"
+   }
+  ]
+ },
+ {
+  "id": "h1-t1-u3",
+  "name": "Unit 3 · 现在完成时",
+  "desc": "重新爱上阅读",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题一 · 校园与成长",
+  "fixed": true,
+  "items": [
+   {
+    "en": "addicted",
+    "cn": "上瘾的；入迷的"
+   },
+   {
+    "en": "beg",
+    "cn": "恳求；乞求"
+   },
+   {
+    "en": "chapter",
+    "cn": "章节"
+   },
+   {
+    "en": "fairy-tale",
+    "cn": "童话"
+   },
+   {
+    "en": "thriller",
+    "cn": "惊悚小说"
+   },
+   {
+    "en": "non-fiction",
+    "cn": "非虚构作品"
+   },
+   {
+    "en": "literature",
+    "cn": "文学；文学作品"
+   },
+   {
+    "en": "limited",
+    "cn": "有限的"
+   },
+   {
+    "en": "lack",
+    "cn": "缺乏；不足"
+   },
+   {
+    "en": "eventually",
+    "cn": "最终；终于"
+   },
+   {
+    "en": "assign",
+    "cn": "布置；分配"
+   },
+   {
+    "en": "enthusiastic",
+    "cn": "热情的；热心的"
+   },
+   {
+    "en": "discussion",
+    "cn": "讨论"
+   },
+   {
+    "en": "symbolism",
+    "cn": "象征手法"
+   },
+   {
+    "en": "theme",
+    "cn": "主题"
+   },
+   {
+    "en": "represent",
+    "cn": "代表；象征"
+   },
+   {
+    "en": "description",
+    "cn": "描写；描述"
+   },
+   {
+    "en": "fortunately",
+    "cn": "幸运地"
+   },
+   {
+    "en": "module",
+    "cn": "课程模块；单元"
+   },
+   {
+    "en": "fruitful",
+    "cn": "富有成效的"
+   },
+   {
+    "en": "subtle",
+    "cn": "微妙的；细微的"
+   },
+   {
+    "en": "aspect",
+    "cn": "方面"
+   },
+   {
+    "en": "plot",
+    "cn": "情节"
+   },
+   {
+    "en": "autobiography",
+    "cn": "自传"
+   },
+   {
+    "en": "rediscover",
+    "cn": "重新发现"
+   },
+   {
+    "en": "be addicted to",
+    "cn": "对……上瘾；沉迷于"
+   },
+   {
+    "en": "stay up late",
+    "cn": "熬夜"
+   },
+   {
+    "en": "get one’s hands on",
+    "cn": "得到；拿到"
+   },
+   {
+    "en": "sign up for",
+    "cn": "报名参加"
+   }
+  ]
+ },
+ {
+  "id": "h1-t2-u4",
+  "name": "Unit 4 · 一般将来时",
+  "desc": "住进太空酒店",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "tourism",
+    "cn": "旅游业"
+   },
+   {
+    "en": "orbit",
+    "cn": "轨道"
+   },
+   {
+    "en": "station",
+    "cn": "站；空间站"
+   },
+   {
+    "en": "ring",
+    "cn": "环；圆环"
+   },
+   {
+    "en": "connect",
+    "cn": "连接；相连"
+   },
+   {
+    "en": "fit",
+    "cn": "安装；配备"
+   },
+   {
+    "en": "spacecraft",
+    "cn": "航天器；飞船"
+   },
+   {
+    "en": "laboratory",
+    "cn": "实验室"
+   },
+   {
+    "en": "artificial",
+    "cn": "人造的；人工的"
+   },
+   {
+    "en": "gravity",
+    "cn": "重力；引力"
+   },
+   {
+    "en": "comfortable",
+    "cn": "舒适的"
+   },
+   {
+    "en": "attractive",
+    "cn": "有吸引力的"
+   },
+   {
+    "en": "reality",
+    "cn": "现实"
+   },
+   {
+    "en": "prototype",
+    "cn": "雏形；原型"
+   },
+   {
+    "en": "attempt",
+    "cn": "尝试；试图"
+   },
+   {
+    "en": "transport",
+    "cn": "运输；运送"
+   },
+   {
+    "en": "recoup",
+    "cn": "收回（成本）"
+   },
+   {
+    "en": "condition",
+    "cn": "条件；环境"
+   },
+   {
+    "en": "admire",
+    "cn": "欣赏；钦佩"
+   },
+   {
+    "en": "eager",
+    "cn": "渴望的；热切的"
+   },
+   {
+    "en": "reserve",
+    "cn": "预订；保留"
+   },
+   {
+    "en": "ahead",
+    "cn": "提前；在前面"
+   },
+   {
+    "en": "guest",
+    "cn": "客人；住客"
+   },
+   {
+    "en": "stay",
+    "cn": "停留；居住"
+   },
+   {
+    "en": "speed",
+    "cn": "速度"
+   },
+   {
+    "en": "be well on its way to",
+    "cn": "正在顺利走向……"
+   },
+   {
+    "en": "be made up of",
+    "cn": "由……组成"
+   },
+   {
+    "en": "take part in",
+    "cn": "参加"
+   },
+   {
+    "en": "ahead of time",
+    "cn": "提前"
+   }
+  ]
+ },
+ {
+  "id": "h1-t2-u5",
+  "name": "Unit 5 · 过去完成时",
+  "desc": "VR 旅行的能与不能",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "airline",
+    "cn": "航空公司"
+   },
+   {
+    "en": "destination",
+    "cn": "目的地"
+   },
+   {
+    "en": "potential",
+    "cn": "潜在的；可能的"
+   },
+   {
+    "en": "customer",
+    "cn": "顾客；客户"
+   },
+   {
+    "en": "impact",
+    "cn": "影响；冲击"
+   },
+   {
+    "en": "analyst",
+    "cn": "分析师"
+   },
+   {
+    "en": "virtual",
+    "cn": "虚拟的"
+   },
+   {
+    "en": "popularity",
+    "cn": "流行；受欢迎"
+   },
+   {
+    "en": "gap",
+    "cn": "差距；空白"
+   },
+   {
+    "en": "basically",
+    "cn": "基本上；大体上"
+   },
+   {
+    "en": "headset",
+    "cn": "头戴设备；耳机"
+   },
+   {
+    "en": "uncomfortable",
+    "cn": "不舒服的"
+   },
+   {
+    "en": "impressive",
+    "cn": "令人印象深刻的"
+   },
+   {
+    "en": "sensation",
+    "cn": "感觉；知觉"
+   },
+   {
+    "en": "equivalent",
+    "cn": "等价物；相等物"
+   },
+   {
+    "en": "philosopher",
+    "cn": "哲学家"
+   },
+   {
+    "en": "experiment",
+    "cn": "实验；试验"
+   },
+   {
+    "en": "complex",
+    "cn": "复杂的"
+   },
+   {
+    "en": "escape",
+    "cn": "逃避；逃离"
+   },
+   {
+    "en": "inaccessible",
+    "cn": "难以到达的"
+   },
+   {
+    "en": "landmark",
+    "cn": "地标"
+   },
+   {
+    "en": "physically",
+    "cn": "身体上；体力上"
+   },
+   {
+    "en": "market",
+    "cn": "推销；营销"
+   },
+   {
+    "en": "touch",
+    "cn": "触觉；触摸"
+   },
+   {
+    "en": "taste",
+    "cn": "味觉；味道"
+   },
+   {
+    "en": "shake off",
+    "cn": "摆脱；抖掉"
+   },
+   {
+    "en": "try before you buy",
+    "cn": "先试后买"
+   },
+   {
+    "en": "a big gap between",
+    "cn": "……之间的巨大差距"
+   },
+   {
+    "en": "be hooked up to",
+    "cn": "连接到"
+   }
+  ]
+ },
+ {
+  "id": "h1-t2-u6",
+  "name": "Unit 6 · 时态综合：六种时态的时间轴",
+  "desc": "狗会做梦吗？Do dogs dream?",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "unique",
+    "cn": "独特的；独一无二的"
+   },
+   {
+    "en": "disagree",
+    "cn": "不同意"
+   },
+   {
+    "en": "various",
+    "cn": "各种各样的；不同的"
+   },
+   {
+    "en": "snort",
+    "cn": "哼鼻；喷鼻息"
+   },
+   {
+    "en": "growl",
+    "cn": "低吼；咆哮"
+   },
+   {
+    "en": "impression",
+    "cn": "印象；感觉"
+   },
+   {
+    "en": "confirm",
+    "cn": "证实；确认"
+   },
+   {
+    "en": "similarity",
+    "cn": "相似之处"
+   },
+   {
+    "en": "cycle",
+    "cn": "周期；循环"
+   },
+   {
+    "en": "measure",
+    "cn": "测量"
+   },
+   {
+    "en": "electrical",
+    "cn": "电的；电学的"
+   },
+   {
+    "en": "activity",
+    "cn": "活动"
+   },
+   {
+    "en": "discover",
+    "cn": "发现"
+   },
+   {
+    "en": "data",
+    "cn": "数据（复数）"
+   },
+   {
+    "en": "temporarily",
+    "cn": "暂时地"
+   },
+   {
+    "en": "paralyze",
+    "cn": "使麻痹；使瘫痪"
+   },
+   {
+    "en": "physically",
+    "cn": "身体上；实际上"
+   },
+   {
+    "en": "block",
+    "cn": "阻断；阻止"
+   },
+   {
+    "en": "sniff",
+    "cn": "嗅；闻"
+   },
+   {
+    "en": "imaginary",
+    "cn": "想象中的；虚构的"
+   },
+   {
+    "en": "chase",
+    "cn": "追逐；追赶"
+   },
+   {
+    "en": "content",
+    "cn": "内容"
+   },
+   {
+    "en": "source",
+    "cn": "来源；源头"
+   },
+   {
+    "en": "describe",
+    "cn": "描述；描写"
+   },
+   {
+    "en": "prove",
+    "cn": "证明；证实"
+   },
+   {
+    "en": "back up",
+    "cn": "支持；证实"
+   },
+   {
+    "en": "act out",
+    "cn": "表演；付诸行动"
+   },
+   {
+    "en": "be based on",
+    "cn": "基于"
+   },
+   {
+    "en": "compared with",
+    "cn": "与……相比"
+   }
+  ]
+ },
+ {
+  "id": "h1-t3-u7",
+  "name": "Unit 7 · 被动语态（一）：一般现在时与一般过去时",
+  "desc": "用音乐跨越边界",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "pride",
+    "cn": "自豪；骄傲"
+   },
+   {
+    "en": "violinist",
+    "cn": "小提琴手"
+   },
+   {
+    "en": "preparation",
+    "cn": "准备；筹备"
+   },
+   {
+    "en": "series",
+    "cn": "系列；一连串"
+   },
+   {
+    "en": "exchange",
+    "cn": "交流；交换"
+   },
+   {
+    "en": "energy",
+    "cn": "精力；能量"
+   },
+   {
+    "en": "effort",
+    "cn": "努力"
+   },
+   {
+    "en": "border",
+    "cn": "边界；国界"
+   },
+   {
+    "en": "multicultural",
+    "cn": "多元文化的"
+   },
+   {
+    "en": "background",
+    "cn": "背景；经历"
+   },
+   {
+    "en": "conservatory",
+    "cn": "音乐学院"
+   },
+   {
+    "en": "communication",
+    "cn": "交流；沟通"
+   },
+   {
+    "en": "desire",
+    "cn": "渴望；愿望"
+   },
+   {
+    "en": "traditional",
+    "cn": "传统的"
+   },
+   {
+    "en": "gradually",
+    "cn": "逐渐地"
+   },
+   {
+    "en": "bury",
+    "cn": "埋头于；掩埋"
+   },
+   {
+    "en": "energetic",
+    "cn": "充满活力的"
+   },
+   {
+    "en": "impress",
+    "cn": "使印象深刻"
+   },
+   {
+    "en": "kindness",
+    "cn": "善意；友善"
+   },
+   {
+    "en": "warmth",
+    "cn": "温暖"
+   },
+   {
+    "en": "present",
+    "cn": "目前的；现在的"
+   },
+   {
+    "en": "solve",
+    "cn": "解决"
+   },
+   {
+    "en": "language",
+    "cn": "语言"
+   },
+   {
+    "en": "event",
+    "cn": "活动；事件"
+   },
+   {
+    "en": "culture",
+    "cn": "文化"
+   },
+   {
+    "en": "take pride in",
+    "cn": "为……感到自豪"
+   },
+   {
+    "en": "a series of",
+    "cn": "一系列"
+   },
+   {
+    "en": "stand out",
+    "cn": "突出；脱颖而出"
+   },
+   {
+    "en": "be impressed by",
+    "cn": "被……打动"
+   }
+  ]
+ },
+ {
+  "id": "h1-t3-u8",
+  "name": "Unit 8 · 被动语态（二）：完成时、将来时与情态动词",
+  "desc": "把口罩变成艺术",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "metal",
+    "cn": "金属"
+   },
+   {
+    "en": "material",
+    "cn": "材料；原料"
+   },
+   {
+    "en": "waste",
+    "cn": "废弃物；浪费"
+   },
+   {
+    "en": "exhibition",
+    "cn": "展览"
+   },
+   {
+    "en": "painful",
+    "cn": "痛苦的；令人痛的"
+   },
+   {
+    "en": "impact",
+    "cn": "影响；冲击"
+   },
+   {
+    "en": "virus",
+    "cn": "病毒"
+   },
+   {
+    "en": "decoration",
+    "cn": "装饰；装饰品"
+   },
+   {
+    "en": "infect",
+    "cn": "感染；传染"
+   },
+   {
+    "en": "artwork",
+    "cn": "艺术作品"
+   },
+   {
+    "en": "flag",
+    "cn": "旗帜"
+   },
+   {
+    "en": "awareness",
+    "cn": "意识；认识"
+   },
+   {
+    "en": "donation",
+    "cn": "捐赠；捐献"
+   },
+   {
+    "en": "recycle",
+    "cn": "回收利用"
+   },
+   {
+    "en": "laboratory",
+    "cn": "实验室"
+   },
+   {
+    "en": "record",
+    "cn": "记录；记载"
+   },
+   {
+    "en": "society",
+    "cn": "社会"
+   },
+   {
+    "en": "garbage",
+    "cn": "垃圾"
+   },
+   {
+    "en": "symbolically",
+    "cn": "象征性地"
+   },
+   {
+    "en": "storm",
+    "cn": "风暴；暴风雨"
+   },
+   {
+    "en": "environment",
+    "cn": "环境"
+   },
+   {
+    "en": "sail",
+    "cn": "航行；航海"
+   },
+   {
+    "en": "global",
+    "cn": "全球的"
+   },
+   {
+    "en": "copy",
+    "cn": "复制；模仿"
+   },
+   {
+    "en": "symbol",
+    "cn": "象征；标志"
+   },
+   {
+    "en": "be made from",
+    "cn": "由……制成（看不出原料）"
+   },
+   {
+    "en": "raise awareness of",
+    "cn": "提高对……的意识"
+   },
+   {
+    "en": "go on show",
+    "cn": "展出"
+   },
+   {
+    "en": "care for",
+    "cn": "关爱；照顾"
+   }
+  ]
+ },
+ {
+  "id": "h1-t3-u9",
+  "name": "Unit 9 · 定语从句（一）：关系代词 who / which / that / whose",
+  "desc": "藏在沙发后的信",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "sheet",
+    "cn": "纸；一张（纸）"
+   },
+   {
+    "en": "discover",
+    "cn": "发现"
+   },
+   {
+    "en": "repair",
+    "cn": "修理；修补"
+   },
+   {
+    "en": "furniture",
+    "cn": "家具"
+   },
+   {
+    "en": "customer",
+    "cn": "顾客"
+   },
+   {
+    "en": "date",
+    "cn": "注明日期"
+   },
+   {
+    "en": "appear",
+    "cn": "似乎；出现"
+   },
+   {
+    "en": "schoolgirl",
+    "cn": "女学生"
+   },
+   {
+    "en": "receiver",
+    "cn": "听筒；接收器"
+   },
+   {
+    "en": "screen",
+    "cn": "屏幕"
+   },
+   {
+    "en": "prediction",
+    "cn": "预测；预言"
+   },
+   {
+    "en": "childish",
+    "cn": "孩子气的；幼稚的"
+   },
+   {
+    "en": "recognize",
+    "cn": "认出；识别"
+   },
+   {
+    "en": "unnamed",
+    "cn": "匿名的；未署名的"
+   },
+   {
+    "en": "correction",
+    "cn": "修改；批改"
+   },
+   {
+    "en": "comment",
+    "cn": "评语；评论"
+   },
+   {
+    "en": "instance",
+    "cn": "例子；实例"
+   },
+   {
+    "en": "button",
+    "cn": "按钮"
+   },
+   {
+    "en": "switch",
+    "cn": "打开或关闭；转换"
+   },
+   {
+    "en": "imagine",
+    "cn": "想象；设想"
+   },
+   {
+    "en": "married",
+    "cn": "已婚的"
+   },
+   {
+    "en": "prepare",
+    "cn": "准备"
+   },
+   {
+    "en": "messy",
+    "cn": "凌乱的；脏乱的"
+   },
+   {
+    "en": "dramatically",
+    "cn": "显著地；剧烈地"
+   },
+   {
+    "en": "sofa",
+    "cn": "沙发"
+   },
+   {
+    "en": "come complete with",
+    "cn": "附带；配有"
+   },
+   {
+    "en": "in the hope that",
+    "cn": "希望……"
+   },
+   {
+    "en": "switch on / off",
+    "cn": "打开 / 关闭"
+   },
+   {
+    "en": "think back over",
+    "cn": "回顾；回想"
+   }
+  ]
+ },
+ {
+  "id": "h1-t3-u10",
+  "name": "Unit 10 · 定语从句（二）：关系副词 when / where / why",
+  "desc": "把海龟送回大海",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "wildlife",
+    "cn": "野生动物"
+   },
+   {
+    "en": "breeding",
+    "cn": "繁殖；繁育"
+   },
+   {
+    "en": "turtle",
+    "cn": "海龟"
+   },
+   {
+    "en": "female",
+    "cn": "雌性的"
+   },
+   {
+    "en": "sand",
+    "cn": "沙子；沙滩"
+   },
+   {
+    "en": "coastal",
+    "cn": "沿海的；海岸的"
+   },
+   {
+    "en": "reclaim",
+    "cn": "重新占领；开垦"
+   },
+   {
+    "en": "hatchery",
+    "cn": "孵化场"
+   },
+   {
+    "en": "unit",
+    "cn": "小组；单位"
+   },
+   {
+    "en": "endangered",
+    "cn": "濒危的"
+   },
+   {
+    "en": "habitat",
+    "cn": "栖息地"
+   },
+   {
+    "en": "pollution",
+    "cn": "污染"
+   },
+   {
+    "en": "demand",
+    "cn": "需求"
+   },
+   {
+    "en": "threaten",
+    "cn": "威胁；危及"
+   },
+   {
+    "en": "population",
+    "cn": "种群；人口"
+   },
+   {
+    "en": "expert",
+    "cn": "专家"
+   },
+   {
+    "en": "season",
+    "cn": "季节；繁殖季"
+   },
+   {
+    "en": "patiently",
+    "cn": "耐心地"
+   },
+   {
+    "en": "immediately",
+    "cn": "立即；马上"
+   },
+   {
+    "en": "shore",
+    "cn": "海岸；岸边"
+   },
+   {
+    "en": "survive",
+    "cn": "生存；存活"
+   },
+   {
+    "en": "protect",
+    "cn": "保护"
+   },
+   {
+    "en": "dig",
+    "cn": "挖；掘"
+   },
+   {
+    "en": "free",
+    "cn": "释放；使自由"
+   },
+   {
+    "en": "nest",
+    "cn": "巢；窝"
+   },
+   {
+    "en": "set free",
+    "cn": "释放；放归"
+   },
+   {
+    "en": "lay eggs",
+    "cn": "产卵"
+   },
+   {
+    "en": "loss of habitat",
+    "cn": "栖息地丧失"
+   },
+   {
+    "en": "be set up",
+    "cn": "建立；成立"
+   }
+  ]
+ },
+ {
+  "id": "h1-t4-u11",
+  "name": "Unit 11 · 写作（一）：建议信",
+  "desc": "为北极熊写一封信",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题四 · 自然与生态生活",
+  "fixed": true,
+  "items": [
+   {
+    "en": "Arctic",
+    "cn": "北极的"
+   },
+   {
+    "en": "frozen",
+    "cn": "冰冻的；结冰的"
+   },
+   {
+    "en": "sway",
+    "cn": "摇动；摆动"
+   },
+   {
+    "en": "endless",
+    "cn": "无尽的；无穷的"
+   },
+   {
+    "en": "sense",
+    "cn": "感觉到；察觉"
+   },
+   {
+    "en": "whale",
+    "cn": "鲸"
+   },
+   {
+    "en": "spot",
+    "cn": "发现；认出"
+   },
+   {
+    "en": "silently",
+    "cn": "无声地；悄悄地"
+   },
+   {
+    "en": "invisible",
+    "cn": "看不见的"
+   },
+   {
+    "en": "terrifying",
+    "cn": "可怕的；惊人的"
+   },
+   {
+    "en": "ancestor",
+    "cn": "祖先"
+   },
+   {
+    "en": "species",
+    "cn": "物种"
+   },
+   {
+    "en": "grizzly",
+    "cn": "灰熊"
+   },
+   {
+    "en": "wander",
+    "cn": "漫游；游荡"
+   },
+   {
+    "en": "trap",
+    "cn": "困住；使陷入"
+   },
+   {
+    "en": "glacier",
+    "cn": "冰川"
+   },
+   {
+    "en": "characteristic",
+    "cn": "特征；特点"
+   },
+   {
+    "en": "melt",
+    "cn": "融化"
+   },
+   {
+    "en": "ashore",
+    "cn": "上岸；在岸上"
+   },
+   {
+    "en": "classify",
+    "cn": "分类；归类"
+   },
+   {
+    "en": "territory",
+    "cn": "领地；领域"
+   },
+   {
+    "en": "cousin",
+    "cn": "表亲；远亲"
+   },
+   {
+    "en": "survival",
+    "cn": "生存；存活"
+   },
+   {
+    "en": "powerful",
+    "cn": "强有力的；敏锐的"
+   },
+   {
+    "en": "climate",
+    "cn": "气候"
+   },
+   {
+    "en": "be forced to",
+    "cn": "被迫"
+   },
+   {
+    "en": "be classified as",
+    "cn": "被归类为"
+   },
+   {
+    "en": "due to",
+    "cn": "由于"
+   },
+   {
+    "en": "come back together",
+    "cn": "重新走到一起"
+   },
+   {
+    "en": "mistake … for",
+    "cn": "把……误认为"
+   },
+   {
+    "en": "keep … from doing",
+    "cn": "阻止……做"
+   }
+  ]
+ },
+ {
+  "id": "h1-t4-u12",
+  "name": "Unit 12 · 写作（二）：通知",
+  "desc": "校园减塑行动",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题四 · 自然与生态生活",
+  "fixed": true,
+  "items": [
+   {
+    "en": "plastic",
+    "cn": "塑料"
+   },
+   {
+    "en": "pollution",
+    "cn": "污染"
+   },
+   {
+    "en": "rapidly",
+    "cn": "迅速地"
+   },
+   {
+    "en": "problematic",
+    "cn": "成问题的；麻烦的"
+   },
+   {
+    "en": "shark",
+    "cn": "鲨鱼"
+   },
+   {
+    "en": "seabird",
+    "cn": "海鸟"
+   },
+   {
+    "en": "mistake",
+    "cn": "误认为；弄错"
+   },
+   {
+    "en": "tasty",
+    "cn": "美味的"
+   },
+   {
+    "en": "snack",
+    "cn": "点心；小吃"
+   },
+   {
+    "en": "jellyfish",
+    "cn": "水母"
+   },
+   {
+    "en": "coating",
+    "cn": "涂层；覆盖层"
+   },
+   {
+    "en": "rubbish",
+    "cn": "垃圾；废弃物"
+   },
+   {
+    "en": "researcher",
+    "cn": "研究人员"
+   },
+   {
+    "en": "aquarium",
+    "cn": "水族箱；水族馆"
+   },
+   {
+    "en": "soak",
+    "cn": "浸泡"
+   },
+   {
+    "en": "proof",
+    "cn": "证据；证明"
+   },
+   {
+    "en": "stomach",
+    "cn": "胃"
+   },
+   {
+    "en": "trick",
+    "cn": "欺骗；愚弄"
+   },
+   {
+    "en": "prevent",
+    "cn": "阻止；防止"
+   },
+   {
+    "en": "remove",
+    "cn": "移除；清除"
+   },
+   {
+    "en": "ill",
+    "cn": "生病的"
+   },
+   {
+    "en": "full",
+    "cn": "满的；充满的"
+   },
+   {
+    "en": "source",
+    "cn": "来源"
+   },
+   {
+    "en": "chemical",
+    "cn": "化学物质"
+   },
+   {
+    "en": "marine",
+    "cn": "海洋的"
+   },
+   {
+    "en": "be full of",
+    "cn": "充满"
+   },
+   {
+    "en": "take part in",
+    "cn": "参加"
+   }
+  ]
+ }
+]

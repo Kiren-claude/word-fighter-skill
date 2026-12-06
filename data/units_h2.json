@@ -1,0 +1,1526 @@
+[
+ {
+  "id": "h2-t1-u1",
+  "name": "Unit 1 · 完成时专题：现在完成时 vs 过去完成时",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题一 · 校园与成长",
+  "fixed": true,
+  "items": [
+   {
+    "en": "rural",
+    "cn": "乡村的；农村的"
+   },
+   {
+    "en": "alongside",
+    "cn": "与……一起；并排"
+   },
+   {
+    "en": "classmate",
+    "cn": "同学"
+   },
+   {
+    "en": "uniform",
+    "cn": "校服；制服"
+   },
+   {
+    "en": "difference",
+    "cn": "差异；不同"
+   },
+   {
+    "en": "midwife",
+    "cn": "助产士；接生婆"
+   },
+   {
+    "en": "supportive",
+    "cn": "支持的；给予帮助的"
+   },
+   {
+    "en": "decision",
+    "cn": "决定；抉择"
+   },
+   {
+    "en": "government",
+    "cn": "政府"
+   },
+   {
+    "en": "primary",
+    "cn": "初级的；小学的"
+   },
+   {
+    "en": "society",
+    "cn": "社会"
+   },
+   {
+    "en": "education",
+    "cn": "教育"
+   },
+   {
+    "en": "launch",
+    "cn": "发行；推出；首映"
+   },
+   {
+    "en": "journey",
+    "cn": "旅程；历程"
+   },
+   {
+    "en": "native",
+    "cn": "本地的；母语的"
+   },
+   {
+    "en": "practical",
+    "cn": "实际的；务实的"
+   },
+   {
+    "en": "secondary",
+    "cn": "中学的；中等的"
+   },
+   {
+    "en": "refuse",
+    "cn": "拒绝"
+   },
+   {
+    "en": "activity",
+    "cn": "活动"
+   },
+   {
+    "en": "physical",
+    "cn": "身体的；体育的"
+   },
+   {
+    "en": "experience",
+    "cn": "经验；经历"
+   },
+   {
+    "en": "knowledge",
+    "cn": "知识"
+   },
+   {
+    "en": "peace",
+    "cn": "平静；安宁（此处指课堂秩序）"
+   },
+   {
+    "en": "control",
+    "cn": "控制；管理"
+   },
+   {
+    "en": "remain",
+    "cn": "保持；仍然是"
+   },
+   {
+    "en": "go back to school",
+    "cn": "重返校园"
+   },
+   {
+    "en": "pay for",
+    "cn": "为……支付费用"
+   },
+   {
+    "en": "miss out on",
+    "cn": "错失；错过"
+   },
+   {
+    "en": "keep fit",
+    "cn": "保持健康"
+   },
+   {
+    "en": "take … beyond",
+    "cn": "把……带出（某范围）"
+   }
+  ]
+ },
+ {
+  "id": "h2-t1-u2",
+  "name": "Unit 2 · 时态总览：一般现在时 · 一般过去时 · 一般将来时 · 现在进行时",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题一 · 校园与成长",
+  "fixed": true,
+  "items": [
+   {
+    "en": "terrified",
+    "cn": "害怕的；恐惧的"
+   },
+   {
+    "en": "poetry",
+    "cn": "诗歌"
+   },
+   {
+    "en": "subject",
+    "cn": "学科；科目"
+   },
+   {
+    "en": "former",
+    "cn": "以前的；前任的"
+   },
+   {
+    "en": "suggest",
+    "cn": "建议；提议"
+   },
+   {
+    "en": "competition",
+    "cn": "竞赛；比赛"
+   },
+   {
+    "en": "perform",
+    "cn": "表演；演出"
+   },
+   {
+    "en": "audience",
+    "cn": "观众；听众"
+   },
+   {
+    "en": "realize",
+    "cn": "意识到；认识到"
+   },
+   {
+    "en": "powerful",
+    "cn": "有力量的；强大的"
+   },
+   {
+    "en": "inspire",
+    "cn": "启发；激励"
+   },
+   {
+    "en": "potential",
+    "cn": "潜力；潜能"
+   },
+   {
+    "en": "engage",
+    "cn": "使参与；吸引"
+   },
+   {
+    "en": "create",
+    "cn": "创造；创建"
+   },
+   {
+    "en": "award",
+    "cn": "奖项"
+   },
+   {
+    "en": "scholar",
+    "cn": "学者"
+   },
+   {
+    "en": "collection",
+    "cn": "作品集；收藏"
+   },
+   {
+    "en": "feature",
+    "cn": "以……为特色；收录"
+   },
+   {
+    "en": "alumni",
+    "cn": "校友（复数）"
+   },
+   {
+    "en": "invite",
+    "cn": "邀请"
+   },
+   {
+    "en": "distinguished",
+    "cn": "杰出的；卓越的"
+   },
+   {
+    "en": "champion",
+    "cn": "冠军"
+   },
+   {
+    "en": "opportunity",
+    "cn": "机会"
+   },
+   {
+    "en": "average",
+    "cn": "平均的；普通的"
+   },
+   {
+    "en": "critic",
+    "cn": "评论家"
+   },
+   {
+    "en": "spoken word poetry",
+    "cn": "口头诗歌"
+   },
+   {
+    "en": "after-school club",
+    "cn": "课外社团"
+   },
+   {
+    "en": "go on to become",
+    "cn": "后来成为"
+   }
+  ]
+ },
+ {
+  "id": "h2-t1-u3",
+  "name": "Unit 3 · 被动语态与主谓一致",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题一 · 校园与成长",
+  "fixed": true,
+  "items": [
+   {
+    "en": "tighten",
+    "cn": "收紧；加强"
+   },
+   {
+    "en": "criticize",
+    "cn": "批评"
+   },
+   {
+    "en": "policy",
+    "cn": "政策"
+   },
+   {
+    "en": "credit",
+    "cn": "学分；加分"
+   },
+   {
+    "en": "ensure",
+    "cn": "确保；保证"
+   },
+   {
+    "en": "fair",
+    "cn": "公平的"
+   },
+   {
+    "en": "award",
+    "cn": "奖项"
+   },
+   {
+    "en": "talent",
+    "cn": "天赋；人才"
+   },
+   {
+    "en": "ethnic",
+    "cn": "民族的；族群的"
+   },
+   {
+    "en": "benefit",
+    "cn": "受益；好处"
+   },
+   {
+    "en": "admit",
+    "cn": "录取；准许进入"
+   },
+   {
+    "en": "fabricate",
+    "cn": "伪造；编造"
+   },
+   {
+    "en": "falsify",
+    "cn": "篡改；伪造"
+   },
+   {
+    "en": "qualification",
+    "cn": "资格；资历"
+   },
+   {
+    "en": "equality",
+    "cn": "平等"
+   },
+   {
+    "en": "ministry",
+    "cn": "部；部门"
+   },
+   {
+    "en": "institute",
+    "cn": "研究院；学院"
+   },
+   {
+    "en": "academic",
+    "cn": "学业的；学术的"
+   },
+   {
+    "en": "privilege",
+    "cn": "特权；优待"
+   },
+   {
+    "en": "reduce",
+    "cn": "减少；缩小"
+   },
+   {
+    "en": "adjustment",
+    "cn": "调整"
+   },
+   {
+    "en": "geek",
+    "cn": "（口语）痴迷者；书呆子"
+   },
+   {
+    "en": "thunderbolt",
+    "cn": "晴天霹雳"
+   },
+   {
+    "en": "objective",
+    "cn": "客观的"
+   },
+   {
+    "en": "evaluate",
+    "cn": "评估；评价"
+   },
+   {
+    "en": "extra credits",
+    "cn": "额外加分"
+   },
+   {
+    "en": "be admitted to",
+    "cn": "被……录取"
+   },
+   {
+    "en": "benefit from",
+    "cn": "从……中受益"
+   },
+   {
+    "en": "be designed to",
+    "cn": "旨在；目的是"
+   }
+  ]
+ },
+ {
+  "id": "h2-t2-u4",
+  "name": "Unit 4 · 非谓语总览与不定式",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "program",
+    "cn": "编程；设定程序"
+   },
+   {
+    "en": "operation",
+    "cn": "操作；手术"
+   },
+   {
+    "en": "artificial",
+    "cn": "人造的；人工的"
+   },
+   {
+    "en": "fingertip",
+    "cn": "指尖"
+   },
+   {
+    "en": "limitation",
+    "cn": "限制；局限"
+   },
+   {
+    "en": "enable",
+    "cn": "使能够"
+   },
+   {
+    "en": "sense",
+    "cn": "感知；感觉"
+   },
+   {
+    "en": "flexible",
+    "cn": "灵活的；可弯曲的"
+   },
+   {
+    "en": "sensitive",
+    "cn": "敏感的"
+   },
+   {
+    "en": "design",
+    "cn": "设计"
+   },
+   {
+    "en": "guide",
+    "cn": "指南；指导"
+   },
+   {
+    "en": "structure",
+    "cn": "结构"
+   },
+   {
+    "en": "breakthrough",
+    "cn": "突破"
+   },
+   {
+    "en": "nerve",
+    "cn": "神经"
+   },
+   {
+    "en": "network",
+    "cn": "网络"
+   },
+   {
+    "en": "process",
+    "cn": "处理"
+   },
+   {
+    "en": "deform",
+    "cn": "变形"
+   },
+   {
+    "en": "signal",
+    "cn": "信号；发信号"
+   },
+   {
+    "en": "translate",
+    "cn": "转化；翻译"
+   },
+   {
+    "en": "handle",
+    "cn": "处理；应付"
+   },
+   {
+    "en": "shape",
+    "cn": "形状"
+   },
+   {
+    "en": "doubt",
+    "cn": "怀疑"
+   },
+   {
+    "en": "intense",
+    "cn": "强烈的"
+   },
+   {
+    "en": "clarify",
+    "cn": "澄清；阐明"
+   },
+   {
+    "en": "material",
+    "cn": "材料；物质的"
+   },
+   {
+    "en": "pick up",
+    "cn": "拿起；拾起"
+   },
+   {
+    "en": "when it comes to",
+    "cn": "谈到；涉及"
+   },
+   {
+    "en": "act accordingly",
+    "cn": "相应地行动"
+   },
+   {
+    "en": "think highly of",
+    "cn": "高度评价"
+   }
+  ]
+ },
+ {
+  "id": "h2-t2-u5",
+  "name": "Unit 5 · 动名词：-ing 形式作主语、宾语与介词宾语",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "navigate",
+    "cn": "穿行；导航"
+   },
+   {
+    "en": "detect",
+    "cn": "检测；发现"
+   },
+   {
+    "en": "ripe",
+    "cn": "成熟的"
+   },
+   {
+    "en": "bruise",
+    "cn": "擦伤；碰伤"
+   },
+   {
+    "en": "basket",
+    "cn": "篮子"
+   },
+   {
+    "en": "futuristic",
+    "cn": "未来主义的；科幻的"
+   },
+   {
+    "en": "innovation",
+    "cn": "创新"
+   },
+   {
+    "en": "labor",
+    "cn": "劳动力"
+   },
+   {
+    "en": "shortage",
+    "cn": "短缺；不足"
+   },
+   {
+    "en": "agricultural",
+    "cn": "农业的"
+   },
+   {
+    "en": "grower",
+    "cn": "种植者；果农"
+   },
+   {
+    "en": "increase",
+    "cn": "增加；提高"
+   },
+   {
+    "en": "produce",
+    "cn": "农产品"
+   },
+   {
+    "en": "consumer",
+    "cn": "消费者"
+   },
+   {
+    "en": "demographic",
+    "cn": "人口的"
+   },
+   {
+    "en": "harvest",
+    "cn": "收获；采摘"
+   },
+   {
+    "en": "prediction",
+    "cn": "预测"
+   },
+   {
+    "en": "available",
+    "cn": "可获得的；有空的"
+   },
+   {
+    "en": "revolution",
+    "cn": "革命"
+   },
+   {
+    "en": "evolution",
+    "cn": "演变；进化"
+   },
+   {
+    "en": "cooperation",
+    "cn": "合作"
+   },
+   {
+    "en": "stakeholder",
+    "cn": "利益相关者"
+   },
+   {
+    "en": "breeder",
+    "cn": "培育者；育种者"
+   },
+   {
+    "en": "commercial",
+    "cn": "商业的"
+   },
+   {
+    "en": "launch",
+    "cn": "推出；发行"
+   },
+   {
+    "en": "labor shortage",
+    "cn": "劳动力短缺"
+   },
+   {
+    "en": "thanks to",
+    "cn": "多亏；由于"
+   },
+   {
+    "en": "call for",
+    "cn": "需要；要求"
+   },
+   {
+    "en": "be keen on",
+    "cn": "热衷于"
+   }
+  ]
+ },
+ {
+  "id": "h2-t2-u6",
+  "name": "Unit 6 · 分词：-ing 与 -ed 作定语和状语",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "abstract",
+    "cn": "抽象的"
+   },
+   {
+    "en": "concept",
+    "cn": "概念"
+   },
+   {
+    "en": "associate",
+    "cn": "联系；联想"
+   },
+   {
+    "en": "advanced",
+    "cn": "先进的"
+   },
+   {
+    "en": "shape",
+    "cn": "塑造；影响"
+   },
+   {
+    "en": "behave",
+    "cn": "行为；表现"
+   },
+   {
+    "en": "relationship",
+    "cn": "关系"
+   },
+   {
+    "en": "explosion",
+    "cn": "激增；爆炸"
+   },
+   {
+    "en": "fundamental",
+    "cn": "根本的；基本的"
+   },
+   {
+    "en": "interact",
+    "cn": "互动；交流"
+   },
+   {
+    "en": "device",
+    "cn": "设备；装置"
+   },
+   {
+    "en": "debate",
+    "cn": "争论；辩论"
+   },
+   {
+    "en": "ruin",
+    "cn": "毁掉；破坏"
+   },
+   {
+    "en": "undoubtedly",
+    "cn": "毫无疑问地"
+   },
+   {
+    "en": "employee",
+    "cn": "雇员；员工"
+   },
+   {
+    "en": "manager",
+    "cn": "经理；管理者"
+   },
+   {
+    "en": "viewpoint",
+    "cn": "观点；视角"
+   },
+   {
+    "en": "outbreak",
+    "cn": "爆发"
+   },
+   {
+    "en": "disconnect",
+    "cn": "使断开；使疏远"
+   },
+   {
+    "en": "convenient",
+    "cn": "方便的"
+   },
+   {
+    "en": "undergraduate",
+    "cn": "本科生"
+   },
+   {
+    "en": "claim",
+    "cn": "声称；主张"
+   },
+   {
+    "en": "respond",
+    "cn": "回应；回复"
+   },
+   {
+    "en": "immediately",
+    "cn": "立即；马上"
+   },
+   {
+    "en": "research",
+    "cn": "研究"
+   },
+   {
+    "en": "be associated with",
+    "cn": "与……相关"
+   },
+   {
+    "en": "interact with",
+    "cn": "与……互动"
+   },
+   {
+    "en": "in person",
+    "cn": "亲自；当面"
+   },
+   {
+    "en": "feel disconnected from",
+    "cn": "感到与……疏远"
+   }
+  ]
+ },
+ {
+  "id": "h2-t2-u7",
+  "name": "Unit 7 · 非谓语综合 + 主题写作①：投诉信",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题二 · 科技与人工智能",
+  "fixed": true,
+  "items": [
+   {
+    "en": "nuisance",
+    "cn": "讨厌的人或事"
+   },
+   {
+    "en": "distribute",
+    "cn": "分发；投放"
+   },
+   {
+    "en": "dial",
+    "cn": "拨号"
+   },
+   {
+    "en": "automatically",
+    "cn": "自动地"
+   },
+   {
+    "en": "deliver",
+    "cn": "传递；发表"
+   },
+   {
+    "en": "sales",
+    "cn": "销售"
+   },
+   {
+    "en": "record",
+    "cn": "记录；录音"
+   },
+   {
+    "en": "response",
+    "cn": "回应；回答"
+   },
+   {
+    "en": "regular",
+    "cn": "正常的；常规的"
+   },
+   {
+    "en": "device",
+    "cn": "设备"
+   },
+   {
+    "en": "disconnect",
+    "cn": "断开；挂断"
+   },
+   {
+    "en": "potential",
+    "cn": "可能性；潜力"
+   },
+   {
+    "en": "tragedy",
+    "cn": "悲剧；惨事"
+   },
+   {
+    "en": "inconvenience",
+    "cn": "不便"
+   },
+   {
+    "en": "collapse",
+    "cn": "倒下；昏倒"
+   },
+   {
+    "en": "tone",
+    "cn": "音调；拨号音"
+   },
+   {
+    "en": "usable",
+    "cn": "可用的"
+   },
+   {
+    "en": "model",
+    "cn": "型号"
+   },
+   {
+    "en": "bizarre",
+    "cn": "离奇的；奇怪的"
+   },
+   {
+    "en": "subscribe",
+    "cn": "订阅"
+   },
+   {
+    "en": "bill",
+    "cn": "给……开账单"
+   },
+   {
+    "en": "offensive",
+    "cn": "冒犯的；令人不快的"
+   },
+   {
+    "en": "discard",
+    "cn": "丢弃；扔掉"
+   },
+   {
+    "en": "regulation",
+    "cn": "规定；管理"
+   },
+   {
+    "en": "assistance",
+    "cn": "帮助；协助"
+   },
+   {
+    "en": "hang up",
+    "cn": "挂断电话"
+   },
+   {
+    "en": "subscribe to",
+    "cn": "订阅"
+   },
+   {
+    "en": "turn to",
+    "cn": "转向；求助于"
+   },
+   {
+    "en": "be in place",
+    "cn": "到位；就绪"
+   }
+  ]
+ },
+ {
+  "id": "h2-t3-u8",
+  "name": "Unit 8 · 定语从句（一）：关系代词 who / which / that",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "designer",
+    "cn": "设计师"
+   },
+   {
+    "en": "inspire",
+    "cn": "激发；启发"
+   },
+   {
+    "en": "innovative",
+    "cn": "创新的"
+   },
+   {
+    "en": "brew",
+    "cn": "泡（茶）；酿造"
+   },
+   {
+    "en": "interest",
+    "cn": "兴趣"
+   },
+   {
+    "en": "engage",
+    "cn": "使参与；从事"
+   },
+   {
+    "en": "research",
+    "cn": "研究"
+   },
+   {
+    "en": "understanding",
+    "cn": "理解；认识"
+   },
+   {
+    "en": "difference",
+    "cn": "差异"
+   },
+   {
+    "en": "traditional",
+    "cn": "传统的"
+   },
+   {
+    "en": "experience",
+    "cn": "体验；经验"
+   },
+   {
+    "en": "capital",
+    "cn": "首都；省会"
+   },
+   {
+    "en": "major",
+    "cn": "主要的"
+   },
+   {
+    "en": "explore",
+    "cn": "探索；探究"
+   },
+   {
+    "en": "possibility",
+    "cn": "可能性"
+   },
+   {
+    "en": "apply",
+    "cn": "应用；申请"
+   },
+   {
+    "en": "focus",
+    "cn": "集中；焦点"
+   },
+   {
+    "en": "industry",
+    "cn": "产业；工业"
+   },
+   {
+    "en": "profound",
+    "cn": "深刻的；深远的"
+   },
+   {
+    "en": "concentrate",
+    "cn": "集中（注意力）"
+   },
+   {
+    "en": "container",
+    "cn": "容器"
+   },
+   {
+    "en": "cooperate",
+    "cn": "合作"
+   },
+   {
+    "en": "plantation",
+    "cn": "种植园"
+   },
+   {
+    "en": "workshop",
+    "cn": "工作坊；研讨会"
+   },
+   {
+    "en": "entrepreneur",
+    "cn": "创业者；企业家"
+   },
+   {
+    "en": "by chance",
+    "cn": "偶然"
+   },
+   {
+    "en": "develop an interest in",
+    "cn": "对……产生兴趣"
+   },
+   {
+    "en": "concentrate on",
+    "cn": "专注于"
+   },
+   {
+    "en": "combine … with",
+    "cn": "把……与……结合"
+   }
+  ]
+ },
+ {
+  "id": "h2-t3-u9",
+  "name": "Unit 9 · 定语从句（二）：whose / whom / 介词 + 关系代词",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "host",
+    "cn": "主办；举办"
+   },
+   {
+    "en": "challenge",
+    "cn": "挑战"
+   },
+   {
+    "en": "recreate",
+    "cn": "重现；复刻"
+   },
+   {
+    "en": "collection",
+    "cn": "藏品；收藏"
+   },
+   {
+    "en": "content",
+    "cn": "内容"
+   },
+   {
+    "en": "manager",
+    "cn": "经理"
+   },
+   {
+    "en": "temporarily",
+    "cn": "暂时地"
+   },
+   {
+    "en": "lockdown",
+    "cn": "封锁"
+   },
+   {
+    "en": "scroll",
+    "cn": "滚动（屏幕）"
+   },
+   {
+    "en": "therapeutic",
+    "cn": "有疗愈作用的"
+   },
+   {
+    "en": "blend",
+    "cn": "融合"
+   },
+   {
+    "en": "participate",
+    "cn": "参加"
+   },
+   {
+    "en": "access",
+    "cn": "访问；获取"
+   },
+   {
+    "en": "catalog",
+    "cn": "目录"
+   },
+   {
+    "en": "select",
+    "cn": "挑选"
+   },
+   {
+    "en": "category",
+    "cn": "类别"
+   },
+   {
+    "en": "upload",
+    "cn": "上传"
+   },
+   {
+    "en": "creation",
+    "cn": "作品；创作"
+   },
+   {
+    "en": "virtual",
+    "cn": "虚拟的"
+   },
+   {
+    "en": "vote",
+    "cn": "投票"
+   },
+   {
+    "en": "pastry",
+    "cn": "糕点"
+   },
+   {
+    "en": "conceptual",
+    "cn": "概念性的"
+   },
+   {
+    "en": "tangible",
+    "cn": "可触摸的；有形的"
+   },
+   {
+    "en": "ignore",
+    "cn": "忽视"
+   },
+   {
+    "en": "senses",
+    "cn": "感官（复数）"
+   },
+   {
+    "en": "deliver on",
+    "cn": "履行；完成"
+   },
+   {
+    "en": "come up with",
+    "cn": "想出（主意）"
+   },
+   {
+    "en": "at heart",
+    "cn": "本质上；心里"
+   },
+   {
+    "en": "take a break",
+    "cn": "休息一下"
+   }
+  ]
+ },
+ {
+  "id": "h2-t3-u10",
+  "name": "Unit 10 · 定语从句（三）：关系副词 when / where / why",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "regard",
+    "cn": "认为；看待"
+   },
+   {
+    "en": "romantic",
+    "cn": "浪漫的"
+   },
+   {
+    "en": "representative",
+    "cn": "代表人物"
+   },
+   {
+    "en": "combination",
+    "cn": "结合；组合"
+   },
+   {
+    "en": "realistic",
+    "cn": "现实主义的"
+   },
+   {
+    "en": "philosophy",
+    "cn": "哲学"
+   },
+   {
+    "en": "spiritual",
+    "cn": "精神的；心灵的"
+   },
+   {
+    "en": "chant",
+    "cn": "吟诵；反复唱"
+   },
+   {
+    "en": "sorrow",
+    "cn": "悲伤；忧愁"
+   },
+   {
+    "en": "genuine",
+    "cn": "真正的；真诚的"
+   },
+   {
+    "en": "lonely",
+    "cn": "孤独的"
+   },
+   {
+    "en": "imagination",
+    "cn": "想象力"
+   },
+   {
+    "en": "striking",
+    "cn": "引人注目的；惊人的"
+   },
+   {
+    "en": "imagery",
+    "cn": "意象"
+   },
+   {
+    "en": "liquor",
+    "cn": "酒"
+   },
+   {
+    "en": "wealth",
+    "cn": "财富"
+   },
+   {
+    "en": "poverty",
+    "cn": "贫穷"
+   },
+   {
+    "en": "force",
+    "cn": "迫使"
+   },
+   {
+    "en": "drown",
+    "cn": "淹没；溺亡"
+   },
+   {
+    "en": "embrace",
+    "cn": "拥抱"
+   },
+   {
+    "en": "reflection",
+    "cn": "倒影；映像"
+   },
+   {
+    "en": "merge",
+    "cn": "融合；合并"
+   },
+   {
+    "en": "communion",
+    "cn": "交流；相通"
+   },
+   {
+    "en": "extraordinary",
+    "cn": "非凡的"
+   },
+   {
+    "en": "philosophical",
+    "cn": "哲学的"
+   },
+   {
+    "en": "be regarded as",
+    "cn": "被认为是"
+   },
+   {
+    "en": "drown one’s sorrow",
+    "cn": "借酒消愁"
+   },
+   {
+    "en": "be known for",
+    "cn": "因……而闻名"
+   },
+   {
+    "en": "fall from",
+    "cn": "从……落下"
+   }
+  ]
+ },
+ {
+  "id": "h2-t3-u11",
+  "name": "Unit 11 · 定语从句综合 + 主题写作②：推荐信",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题三 · 文化与家乡",
+  "fixed": true,
+  "items": [
+   {
+    "en": "desert",
+    "cn": "沙漠"
+   },
+   {
+    "en": "handover",
+    "cn": "交接；回归"
+   },
+   {
+    "en": "financial",
+    "cn": "金融的"
+   },
+   {
+    "en": "status",
+    "cn": "地位；身份"
+   },
+   {
+    "en": "gallery",
+    "cn": "画廊"
+   },
+   {
+    "en": "mainland",
+    "cn": "大陆"
+   },
+   {
+    "en": "international",
+    "cn": "国际的"
+   },
+   {
+    "en": "fair",
+    "cn": "博览会；集市"
+   },
+   {
+    "en": "market",
+    "cn": "市场"
+   },
+   {
+    "en": "seize",
+    "cn": "抓住（机会）"
+   },
+   {
+    "en": "regular",
+    "cn": "固定的；常设的"
+   },
+   {
+    "en": "festival",
+    "cn": "节日；节庆活动"
+   },
+   {
+    "en": "showcase",
+    "cn": "展示"
+   },
+   {
+    "en": "commercial",
+    "cn": "商业的"
+   },
+   {
+    "en": "auction",
+    "cn": "拍卖"
+   },
+   {
+    "en": "flourishing",
+    "cn": "繁荣的"
+   },
+   {
+    "en": "landmark",
+    "cn": "地标"
+   },
+   {
+    "en": "feedback",
+    "cn": "反馈"
+   },
+   {
+    "en": "dedicated",
+    "cn": "专为……的；献身的"
+   },
+   {
+    "en": "visual",
+    "cn": "视觉的"
+   },
+   {
+    "en": "curatorial",
+    "cn": "策展的"
+   },
+   {
+    "en": "perspective",
+    "cn": "视角"
+   },
+   {
+    "en": "promote",
+    "cn": "促进；推广"
+   },
+   {
+    "en": "appreciation",
+    "cn": "欣赏；鉴赏"
+   },
+   {
+    "en": "location",
+    "cn": "地点；场所"
+   },
+   {
+    "en": "spring up",
+    "cn": "迅速出现"
+   },
+   {
+    "en": "set one’s sights on",
+    "cn": "把目标定在"
+   },
+   {
+    "en": "be dedicated to",
+    "cn": "专用于；致力于"
+   },
+   {
+    "en": "all of which",
+    "cn": "所有这些（引导非限制性从句）"
+   }
+  ]
+ },
+ {
+  "id": "h2-t4-u12",
+  "name": "Unit 12 · 形容词的比较级与最高级",
+  "desc": "",
+  "subject": "英语",
+  "kind": "en",
+  "book": "主题四 · 自然与生态生活",
+  "fixed": true,
+  "items": [
+   {
+    "en": "volcano",
+    "cn": "火山"
+   },
+   {
+    "en": "savanna",
+    "cn": "热带草原"
+   },
+   {
+    "en": "deer",
+    "cn": "鹿"
+   },
+   {
+    "en": "buffalo",
+    "cn": "水牛"
+   },
+   {
+    "en": "peacock",
+    "cn": "孔雀"
+   },
+   {
+    "en": "eagle",
+    "cn": "鹰"
+   },
+   {
+    "en": "climate",
+    "cn": "气候"
+   },
+   {
+    "en": "dry",
+    "cn": "干燥的"
+   },
+   {
+    "en": "completely",
+    "cn": "完全地"
+   },
+   {
+    "en": "bored",
+    "cn": "感到无聊的"
+   },
+   {
+    "en": "neighbourhood",
+    "cn": "邻近地区；周围"
+   },
+   {
+    "en": "rude",
+    "cn": "粗鲁的"
+   },
+   {
+    "en": "aggressive",
+    "cn": "好斗的；有攻击性的"
+   },
+   {
+    "en": "guard",
+    "cn": "守卫；看守"
+   },
+   {
+    "en": "rob",
+    "cn": "抢劫；抢夺"
+   },
+   {
+    "en": "offer",
+    "cn": "主动提供"
+   },
+   {
+    "en": "ranger",
+    "cn": "护林员"
+   },
+   {
+    "en": "lift",
+    "cn": "举起"
+   },
+   {
+    "en": "species",
+    "cn": "物种"
+   },
+   {
+    "en": "sunset",
+    "cn": "日落"
+   },
+   {
+    "en": "approach",
+    "cn": "临近；靠近"
+   },
+   {
+    "en": "journey",
+    "cn": "旅程"
+   },
+   {
+    "en": "quicken",
+    "cn": "加快"
+   },
+   {
+    "en": "comfort",
+    "cn": "安慰"
+   },
+   {
+    "en": "excitement",
+    "cn": "兴奋；刺激"
+   },
+   {
+    "en": "be named after",
+    "cn": "以……命名"
+   },
+   {
+    "en": "due to",
+    "cn": "由于"
+   },
+   {
+    "en": "rob sb of sth",
+    "cn": "抢走某人某物"
+   },
+   {
+    "en": "look forward to",
+    "cn": "期待"
+   }
+  ]
+ }
+]

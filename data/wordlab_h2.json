@@ -1,0 +1,5050 @@
+{
+ "classmate": {
+  "pos": "n",
+  "pl": "classmates",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "difference": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "differ"
+   ],
+   [
+    "adj",
+    "different"
+   ],
+   [
+    "adv",
+    "differently"
+   ]
+  ],
+  "cl": [
+   [
+    "There is a clear ___ between the two plans.",
+    "difference",
+    "different"
+   ]
+  ],
+  "plural_ok": false,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "decision": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "decide"
+   ],
+   [
+    "adj",
+    "decisive"
+   ],
+   [
+    "adv",
+    "decisively"
+   ]
+  ],
+  "pl": "decisions",
+  "cl": [
+   [
+    "It was a difficult ___ to make.",
+    "decision",
+    "decide"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "government": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "govern"
+   ]
+  ],
+  "pl": "governments",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "society": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "social"
+   ]
+  ],
+  "pl": "societies",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "education": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "educate"
+   ],
+   [
+    "adj",
+    "educational"
+   ],
+   [
+    "adv",
+    "educationally"
+   ]
+  ],
+  "cl": [
+   [
+    "She received a good ___ in the countryside.",
+    "education",
+    "educate"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "launch": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "launching"
+   ],
+   [
+    "v",
+    "launched"
+   ]
+  ],
+  "cl": [
+   [
+    "The library ___ a reading programme for teens.",
+    "launched",
+    "launch"
+   ]
+  ],
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_ok": true,
+  "plural_q_ok": true,
+  "verb_ok": false,
+  "pl": "launches"
+ },
+ "journey": {
+  "pos": "n",
+  "pl": "journeys",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "practical": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "practice"
+   ],
+   [
+    "adv",
+    "practically"
+   ]
+  ],
+  "cl": [
+   [
+    "The plan is ___ impossible.",
+    "practically",
+    "practical"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "refuse": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "refusal"
+   ],
+   [
+    "v",
+    "refusing"
+   ]
+  ],
+  "past": "refused",
+  "cl": [
+   [
+    "His ___ surprised us all.",
+    "refusal",
+    "refuse"
+   ],
+   [
+    "She ___ to stop learning even when classmates doubted her.",
+    "refused",
+    "refuse"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "refused"
+ },
+ "activity": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "act"
+   ],
+   [
+    "adj",
+    "active"
+   ],
+   [
+    "adv",
+    "actively"
+   ]
+  ],
+  "pl": "activities",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "physical": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "physics"
+   ],
+   [
+    "adv",
+    "physically"
+   ]
+  ],
+  "cl": [
+   [
+    "The work is ___ demanding.",
+    "physically",
+    "physical"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "experience": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "experienced"
+   ]
+  ],
+  "plural_ok": false,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "knowledge": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "know"
+   ],
+   [
+    "adj",
+    "knowledgeable"
+   ]
+  ],
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "peace": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "peaceful"
+   ],
+   [
+    "adv",
+    "peacefully"
+   ]
+  ],
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "control": {
+  "pos": "n",
+  "pl": "controls",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "remain": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "remaining"
+   ]
+  ],
+  "past": "remained",
+  "cl": [
+   [
+    "He ___ silent during the whole morning reading.",
+    "remained",
+    "remain"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "remained"
+ },
+ "terrified": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "terror"
+   ],
+   [
+    "v",
+    "terrify"
+   ]
+  ],
+  "cl": [
+   [
+    "The sudden noise ___ the little girl.",
+    "terrified",
+    "terrify"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "poetry": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "poetic"
+   ]
+  ],
+  "cl": [
+   [
+    "He writes ___ in his free time.",
+    "poetry",
+    "poet"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "subject": {
+  "pos": "n",
+  "pl": "subjects",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "suggest": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "suggestion"
+   ],
+   [
+    "v",
+    "suggesting"
+   ]
+  ],
+  "past": "suggested",
+  "cl": [
+   [
+    "His ___ was very helpful.",
+    "suggestion",
+    "suggest"
+   ],
+   [
+    "A former student ___ starting an after-school poetry club.",
+    "suggested",
+    "suggest"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "suggested"
+ },
+ "competition": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "compete"
+   ],
+   [
+    "adj",
+    "competitive"
+   ],
+   [
+    "adv",
+    "competitively"
+   ]
+  ],
+  "pl": "competitions",
+  "cl": [
+   [
+    "The ___ was fierce this year.",
+    "competition",
+    "compete"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "perform": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "performing"
+   ]
+  ],
+  "past": "performed",
+  "cl": [
+   [
+    "They will ___ on stage tonight.",
+    "perform",
+    "performance"
+   ],
+   [
+    "The actors ___ the scene without a single mistake.",
+    "performed",
+    "perform"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "performed"
+ },
+ "audience": {
+  "pos": "n",
+  "pl": "audiences",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "realize": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "realization"
+   ],
+   [
+    "v",
+    "realizing"
+   ]
+  ],
+  "past": "realized",
+  "cl": [
+   [
+    "I ___ my mistake at once.",
+    "realized",
+    "realize"
+   ],
+   [
+    "He soon ___ the power of reading poems aloud.",
+    "realized",
+    "realize"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "realized"
+ },
+ "powerful": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "power"
+   ],
+   [
+    "adv",
+    "powerfully"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "inspire": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "inspiration"
+   ],
+   [
+    "v",
+    "inspiring"
+   ],
+   [
+    "adj",
+    "inspiring"
+   ]
+  ],
+  "past": "inspired",
+  "cl": [
+   [
+    "Her speech ___ us to try again last week.",
+    "inspired",
+    "inspire"
+   ],
+   [
+    "Her story ___ many younger students.",
+    "inspired",
+    "inspire"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "inspired"
+ },
+ "potential": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "potentially"
+   ]
+  ],
+  "cl": [
+   [
+    "The idea is ___ useful.",
+    "potentially",
+    "potential"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "engage": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "engagement"
+   ],
+   [
+    "v",
+    "engaging"
+   ]
+  ],
+  "past": "engaged",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "engaged"
+ },
+ "create": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "creation"
+   ],
+   [
+    "n",
+    "creator"
+   ],
+   [
+    "v",
+    "creating"
+   ],
+   [
+    "adj",
+    "creative"
+   ],
+   [
+    "adv",
+    "creatively"
+   ]
+  ],
+  "past": "created",
+  "cl": [
+   [
+    "They ___ a club where students could share their own poems.",
+    "created",
+    "create"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "created"
+ },
+ "award": {
+  "pos": "n",
+  "pl": "awards",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "scholar": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "scholarly"
+   ]
+  ],
+  "pl": "scholars",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "collection": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "collect"
+   ]
+  ],
+  "pl": "collections",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "feature": {
+  "pos": "n",
+  "pl": "features",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "invite": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "invitation"
+   ],
+   [
+    "v",
+    "inviting"
+   ]
+  ],
+  "past": "invited",
+  "cl": [
+   [
+    "I accepted her ___ to dinner.",
+    "invitation",
+    "invite"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "invited"
+ },
+ "distinguished": {
+  "pos": "adj",
+  "wf": [
+   [
+    "v",
+    "distinguish"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "champion": {
+  "pos": "n",
+  "pl": "champions",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "opportunity": {
+  "pos": "n",
+  "pl": "opportunities",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "critic": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "criticize"
+   ],
+   [
+    "adj",
+    "critical"
+   ]
+  ],
+  "pl": "critics",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "tighten": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "tightening"
+   ],
+   [
+    "adj",
+    "tight"
+   ]
+  ],
+  "past": "tightened",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "tightened"
+ },
+ "criticize": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "criticizing"
+   ]
+  ],
+  "past": "criticized",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "criticized"
+ },
+ "policy": {
+  "pos": "n",
+  "pl": "policies",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "credit": {
+  "pos": "n",
+  "pl": "credits",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "ensure": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "ensuring"
+   ]
+  ],
+  "past": "ensured",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "ensured"
+ },
+ "fair": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "fairness"
+   ],
+   [
+    "adv",
+    "fairly"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "v",
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "talent": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "talented"
+   ]
+  ],
+  "pl": "talents",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "ethnic": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "ethnicity"
+   ],
+   [
+    "adv",
+    "ethnically"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "benefit": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "beneficial"
+   ],
+   [
+    "adv",
+    "beneficially"
+   ]
+  ],
+  "pl": "benefits",
+  "cl": [
+   [
+    "Honesty ___ both sides of a friendship.",
+    "benefits",
+    "benefit"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "admit": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "admission"
+   ],
+   [
+    "v",
+    "admitting"
+   ]
+  ],
+  "past": "admitted",
+  "cl": [
+   [
+    "He ___ breaking the window.",
+    "admitted",
+    "admit"
+   ],
+   [
+    "He ___ that he had skipped training.",
+    "admitted",
+    "admit"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "admitted"
+ },
+ "fabricate": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "fabrication"
+   ],
+   [
+    "v",
+    "fabricating"
+   ]
+  ],
+  "past": "fabricated",
+  "cl": [
+   [
+    "The report ___ the whole story.",
+    "fabricated",
+    "fabricate"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "fabricated"
+ },
+ "falsify": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "falsification"
+   ],
+   [
+    "v",
+    "falsifying"
+   ],
+   [
+    "adj",
+    "false"
+   ]
+  ],
+  "past": "falsified",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "falsified"
+ },
+ "qualification": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "qualify"
+   ],
+   [
+    "adj",
+    "qualified"
+   ]
+  ],
+  "pl": "qualifications",
+  "cl": [
+   [
+    "She ___ for the final last year.",
+    "qualified",
+    "qualify"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "equality": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "equal"
+   ],
+   [
+    "adv",
+    "equally"
+   ]
+  ],
+  "pl": "equalities",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "ministry": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "ministerial"
+   ]
+  ],
+  "pl": "ministries",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "institute": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "institutional"
+   ]
+  ],
+  "pl": "institutes",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "academic": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "academy"
+   ],
+   [
+    "adv",
+    "academically"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "privilege": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "privileged"
+   ]
+  ],
+  "pl": "privileges",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "reduce": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "reduction"
+   ],
+   [
+    "v",
+    "reducing"
+   ]
+  ],
+  "past": "reduced",
+  "cl": [
+   [
+    "The shop offered a small ___ in price.",
+    "reduction",
+    "reduce"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "reduced"
+ },
+ "adjustment": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "adjust"
+   ],
+   [
+    "adj",
+    "adjustable"
+   ]
+  ],
+  "pl": "adjustments",
+  "cl": [
+   [
+    "A small ___ made the chair comfortable.",
+    "adjustment",
+    "adjust"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "objective": {
+  "pos": "n",
+  "wf": [
+   [
+    "adv",
+    "objectively"
+   ]
+  ],
+  "pl": "objectives",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "evaluate": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "evaluation"
+   ],
+   [
+    "v",
+    "evaluating"
+   ]
+  ],
+  "past": "evaluated",
+  "cl": [
+   [
+    "The teacher gave a fair ___ of our work.",
+    "evaluation",
+    "evaluate"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "evaluated"
+ },
+ "program": {
+  "pos": "n",
+  "pl": "programs",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "operation": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "operate"
+   ],
+   [
+    "adj",
+    "operational"
+   ]
+  ],
+  "pl": "operations",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "artificial": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "artificially"
+   ]
+  ],
+  "cl": [
+   [
+    "The lake is ___ made.",
+    "artificially",
+    "artificial"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "fingertip": {
+  "pos": "n",
+  "pl": "fingertips",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "limitation": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "limit"
+   ],
+   [
+    "adj",
+    "limited"
+   ]
+  ],
+  "pl": "limitations",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "enable": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "enabling"
+   ]
+  ],
+  "past": "enabled",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "enabled"
+ },
+ "sense": {
+  "pos": "n",
+  "pl": "senses",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "flexible": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "flexibility"
+   ],
+   [
+    "adv",
+    "flexibly"
+   ]
+  ],
+  "cl": [
+   [
+    "The schedule can be ___ changed.",
+    "flexibly",
+    "flexible"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "design": {
+  "pos": "n",
+  "pl": "designs",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "guide": {
+  "pos": "n",
+  "pl": "guides",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "structure": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "structural"
+   ]
+  ],
+  "pl": "structures",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "breakthrough": {
+  "pos": "n",
+  "pl": "breakthroughs",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "nerve": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "nervous"
+   ]
+  ],
+  "pl": "nerves",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "network": {
+  "pos": "n",
+  "pl": "networks",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "process": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "processing"
+   ],
+   [
+    "v",
+    "processed"
+   ]
+  ],
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_ok": true,
+  "plural_q_ok": true,
+  "verb_ok": false,
+  "pl": "processes"
+ },
+ "deform": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "deformation"
+   ],
+   [
+    "v",
+    "deforming"
+   ]
+  ],
+  "past": "deformed",
+  "pos_all": [
+   "v",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "deformed"
+ },
+ "signal": {
+  "pos": "n",
+  "pl": "signals",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "translate": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "translating"
+   ]
+  ],
+  "past": "translated",
+  "cl": [
+   [
+    "The ___ of the poem is beautiful.",
+    "translation",
+    "translate"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "translated"
+ },
+ "handle": {
+  "pos": "v",
+  "plural_ok": false,
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "past": "handled",
+  "pp": "handled"
+ },
+ "shape": {
+  "pos": "n",
+  "pl": "shapes",
+  "cl": [
+   [
+    "The gripper can hold objects of all ___ and sizes.",
+    "shapes",
+    "shape"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "doubt": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "doubtful"
+   ],
+   [
+    "adv",
+    "undoubtedly"
+   ]
+  ],
+  "pl": "doubts",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "intense": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "intensity"
+   ],
+   [
+    "v",
+    "intensify"
+   ],
+   [
+    "adv",
+    "intensely"
+   ]
+  ],
+  "cl": [
+   [
+    "The sun shone ___.",
+    "intensely",
+    "intense"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "clarify": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "clarifying"
+   ]
+  ],
+  "past": "clarified",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "clarified"
+ },
+ "material": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "materialistic"
+   ]
+  ],
+  "pl": "materials",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "navigate": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "navigating"
+   ]
+  ],
+  "past": "navigated",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "navigated"
+ },
+ "detect": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "detecting"
+   ]
+  ],
+  "past": "detected",
+  "cl": [
+   [
+    "The ___ of the virus took two days.",
+    "detection",
+    "detect"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "detected"
+ },
+ "ripe": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "ripeness"
+   ],
+   [
+    "v",
+    "ripen"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "bruise": {
+  "pos": "n",
+  "pl": "bruises",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "basket": {
+  "pos": "n",
+  "pl": "baskets",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "innovation": {
+  "pos": "n",
+  "pl": "innovations",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "labor": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "laborious"
+   ]
+  ],
+  "pl": "labors",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "shortage": {
+  "pos": "n",
+  "pl": "shortages",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "agricultural": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "agriculture"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "grower": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "grow"
+   ]
+  ],
+  "pl": "growers",
+  "cl": [
+   [
+    "The city ___ quickly in the 1990s.",
+    "grew",
+    "grow"
+   ],
+   [
+    "The device allows ___ to improve the quality of fruit.",
+    "growers",
+    "grower"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "increase": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "increasing"
+   ],
+   [
+    "adv",
+    "increasingly"
+   ]
+  ],
+  "pl": "increases",
+  "cl": [
+   [
+    "Prices are ___ high.",
+    "increasingly",
+    "increase"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "produce": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "production"
+   ],
+   [
+    "n",
+    "product"
+   ],
+   [
+    "v",
+    "producing"
+   ],
+   [
+    "adj",
+    "productive"
+   ],
+   [
+    "adv",
+    "productively"
+   ]
+  ],
+  "past": "produced",
+  "cl": [
+   [
+    "The factory increased its ___.",
+    "production",
+    "produce"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "produced"
+ },
+ "consumer": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "consume"
+   ]
+  ],
+  "pl": "consumers",
+  "cl": [
+   [
+    "Water ___ is rising.",
+    "consumption",
+    "consume"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "harvest": {
+  "pos": "n",
+  "pl": "harvests",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "prediction": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "predict"
+   ],
+   [
+    "adj",
+    "predictable"
+   ]
+  ],
+  "pl": "predictions",
+  "cl": [
+   [
+    "His ___ came true.",
+    "prediction",
+    "predict"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "available": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "availability"
+   ]
+  ],
+  "cl": [
+   [
+    "The ___ of the tickets is limited.",
+    "availability",
+    "available"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "revolution": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "revolve"
+   ],
+   [
+    "adj",
+    "revolutionary"
+   ]
+  ],
+  "pl": "revolutions",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "evolution": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "evolve"
+   ],
+   [
+    "adj",
+    "evolutionary"
+   ]
+  ],
+  "pl": "evolutions",
+  "cl": [
+   [
+    "The ___ of language is slow.",
+    "evolution",
+    "evolve"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "cooperation": {
+  "pos": "n",
+  "pl": "cooperations",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "stakeholder": {
+  "pos": "n",
+  "cl": [
+   [
+    "Farmers, sellers and buyers are all key ___.",
+    "stakeholders",
+    "stakeholder"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "breeder": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "breed"
+   ]
+  ],
+  "pl": "breeders",
+  "cl": [
+   [
+    "___ have been keen on joining the pilot program.",
+    "breeders",
+    "breeder"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "commercial": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "commerce"
+   ],
+   [
+    "adv",
+    "commercially"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "abstract": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "abstraction"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "concept": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "conceptual"
+   ]
+  ],
+  "pl": "concepts",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "associate": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "associated"
+   ]
+  ],
+  "pl": "associates",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "advanced": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "advancement"
+   ],
+   [
+    "v",
+    "advance"
+   ]
+  ],
+  "cl": [
+   [
+    "Medical ___ saves lives.",
+    "advancement",
+    "advance"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "behave": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "behavior"
+   ],
+   [
+    "v",
+    "behaving"
+   ],
+   [
+    "adj",
+    "behavioral"
+   ]
+  ],
+  "past": "behaved",
+  "cl": [
+   [
+    "His ___ in class improved.",
+    "behavior",
+    "behave"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "behaved"
+ },
+ "relationship": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "relate"
+   ],
+   [
+    "adj",
+    "relative"
+   ]
+  ],
+  "cl": [
+   [
+    "They have a close ___.",
+    "relationship",
+    "relate"
+   ],
+   [
+    "Good teachers help students build warm ___ with classmates.",
+    "relationships",
+    "relationship"
+   ]
+  ],
+  "plural_ok": false,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "explosion": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "explode"
+   ],
+   [
+    "adj",
+    "explosive"
+   ]
+  ],
+  "pl": "explosions",
+  "cl": [
+   [
+    "The balloon ___ with a loud bang.",
+    "exploded",
+    "explode"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "fundamental": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "fundamentally"
+   ]
+  ],
+  "cl": [
+   [
+    "Reading is ___ important.",
+    "fundamentally",
+    "fundamental"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "interact": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "interaction"
+   ],
+   [
+    "v",
+    "interacting"
+   ],
+   [
+    "adj",
+    "interactive"
+   ]
+  ],
+  "past": "interacted",
+  "cl": [
+   [
+    "Classroom ___ helps students learn.",
+    "interaction",
+    "interact"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "interacted"
+ },
+ "device": {
+  "pos": "n",
+  "pl": "devices",
+  "cl": [
+   [
+    "Turn off your ___ during dinner.",
+    "devices",
+    "device"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "debate": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "debatable"
+   ]
+  ],
+  "pl": "debates",
+  "cl": [
+   [
+    "They ___ the plan for two hours.",
+    "debated",
+    "debate"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "ruin": {
+  "pos": "n",
+  "pl": "ruins",
+  "cl": [
+   [
+    "Earthquakes left the temple in ___.",
+    "ruins",
+    "ruin"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "employee": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "employ"
+   ]
+  ],
+  "pl": "employees",
+  "cl": [
+   [
+    "She found ___ in a local school.",
+    "employment",
+    "employ"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "manager": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "manage"
+   ],
+   [
+    "adj",
+    "managerial"
+   ]
+  ],
+  "pl": "managers",
+  "cl": [
+   [
+    "Good ___ keeps the team calm.",
+    "management",
+    "manage"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "viewpoint": {
+  "pos": "n",
+  "pl": "viewpoints",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "outbreak": {
+  "pos": "n",
+  "pl": "outbreaks",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "disconnect": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "disconnecting"
+   ]
+  ],
+  "past": "disconnected",
+  "cl": [
+   [
+    "The ___ between the two ideas is clear.",
+    "connection",
+    "connect"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "disconnected"
+ },
+ "convenient": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "convenience"
+   ],
+   [
+    "adv",
+    "conveniently"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "claim": {
+  "pos": "n",
+  "pl": "claims",
+  "cl": [
+   [
+    "The writer ___ the poem was written in one night.",
+    "claims",
+    "claim"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "respond": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "response"
+   ],
+   [
+    "v",
+    "responding"
+   ],
+   [
+    "adj",
+    "responsive"
+   ]
+  ],
+  "past": "responded",
+  "cl": [
+   [
+    "He gave no ___ to my question.",
+    "response",
+    "respond"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "responded"
+ },
+ "immediately": {
+  "pos": "adv",
+  "wf": [
+   [
+    "adj",
+    "immediate"
+   ]
+  ],
+  "cl": [
+   [
+    "Please answer ___.",
+    "immediately",
+    "immediate"
+   ],
+   [
+    "He left ___.",
+    "immediately",
+    "immediate"
+   ]
+  ],
+  "pos_all": [
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "nuisance": {
+  "pos": "n",
+  "pl": "nuisances",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "distribute": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "distributing"
+   ]
+  ],
+  "past": "distributed",
+  "cl": [
+   [
+    "The ___ of food took three days.",
+    "distribution",
+    "distribute"
+   ],
+   [
+    "Many unwanted calls are ___ by automated machines.",
+    "distributed",
+    "distribute"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "distributed"
+ },
+ "dial": {
+  "pos": "n",
+  "pl": "dials",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "automatically": {
+  "pos": "adv",
+  "wf": [
+   [
+    "n",
+    "automation"
+   ],
+   [
+    "adj",
+    "automatic"
+   ]
+  ],
+  "cl": [
+   [
+    "The door opens ___.",
+    "automatically",
+    "automatic"
+   ]
+  ],
+  "pos_all": [
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "deliver": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "delivery"
+   ],
+   [
+    "v",
+    "delivering"
+   ]
+  ],
+  "past": "delivered",
+  "cl": [
+   [
+    "The postman ___ the letter this morning.",
+    "delivered",
+    "deliver"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "delivered"
+ },
+ "sales": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "salesing"
+   ],
+   [
+    "v",
+    "salesed"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "record": {
+  "pos": "n",
+  "pl": "records",
+  "cl": [
+   [
+    "They ___ the concert last night.",
+    "recorded",
+    "record"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "response": {
+  "pos": "n",
+  "pl": "responses",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "regular": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "regularity"
+   ],
+   [
+    "adv",
+    "regularly"
+   ]
+  ],
+  "cl": [
+   [
+    "He exercises ___ every morning.",
+    "regularly",
+    "regular"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "tragedy": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "tragic"
+   ]
+  ],
+  "pl": "tragedies",
+  "cl": [
+   [
+    "The play ends in ___.",
+    "tragedy",
+    "tragic"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "inconvenience": {
+  "pos": "n",
+  "pl": "inconveniences",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "collapse": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "collapsing"
+   ],
+   [
+    "v",
+    "collapsed"
+   ]
+  ],
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_ok": true,
+  "plural_q_ok": false,
+  "verb_ok": false,
+  "pl": "collapses"
+ },
+ "tone": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "tonal"
+   ]
+  ],
+  "pl": "tones",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "usable": {
+  "pos": "adj",
+  "wf": [
+   [
+    "v",
+    "use"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "model": {
+  "pos": "n",
+  "pl": "models",
+  "cl": [
+   [
+    "Certain ___ of devices are especially easy to misuse.",
+    "models",
+    "model"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "subscribe": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "subscribing"
+   ]
+  ],
+  "past": "subscribed",
+  "cl": [
+   [
+    "My ___ ends next month.",
+    "subscription",
+    "subscribe"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "subscribed"
+ },
+ "bill": {
+  "pos": "n",
+  "pl": "bills",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "offensive": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "offense"
+   ],
+   [
+    "v",
+    "offend"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "discard": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "discarding"
+   ]
+  ],
+  "past": "discarded",
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "discarded"
+ },
+ "regulation": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "regulate"
+   ],
+   [
+    "adj",
+    "regulatory"
+   ]
+  ],
+  "pl": "regulations",
+  "cl": [
+   [
+    "The new ___ took effect last week.",
+    "regulation",
+    "regulate"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "assistance": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "assist"
+   ]
+  ],
+  "cl": [
+   [
+    "She offered me ___ with my bags.",
+    "assistance",
+    "assist"
+   ]
+  ],
+  "plural_ok": false,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "designer": {
+  "pos": "n",
+  "pl": "designers",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "innovative": {
+  "pos": "adj",
+  "wf": [
+   [
+    "v",
+    "innovate"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "brew": {
+  "pos": "n",
+  "pl": "brews",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "interest": {
+  "pos": "n",
+  "pl": "interests",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "understanding": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "understand"
+   ],
+   [
+    "adj",
+    "understandable"
+   ]
+  ],
+  "pl": "understandings",
+  "cl": [
+   [
+    "His ___ of the topic is deep.",
+    "understanding",
+    "understand"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "traditional": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "tradition"
+   ],
+   [
+    "adv",
+    "traditionally"
+   ]
+  ],
+  "cl": [
+   [
+    "It is a family ___.",
+    "tradition",
+    "traditional"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "major": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "majority"
+   ]
+  ],
+  "cl": [
+   [
+    "The ___ of students agreed.",
+    "majority",
+    "major"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "explore": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "exploring"
+   ]
+  ],
+  "past": "explored",
+  "cl": [
+   [
+    "We ___ new sports like climbing.",
+    "explored",
+    "explore"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "explored"
+ },
+ "possibility": {
+  "pos": "n",
+  "wf": [
+   [
+    "adv",
+    "possibly"
+   ]
+  ],
+  "pl": "possibilities",
+  "cl": [
+   [
+    "There is a ___ of rain tonight.",
+    "possibility",
+    "possible"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "apply": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "applying"
+   ]
+  ],
+  "past": "applied",
+  "cl": [
+   [
+    "His ___ was accepted.",
+    "application",
+    "apply"
+   ],
+   [
+    "He ___ for a place at the university.",
+    "applied",
+    "apply"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "applied"
+ },
+ "focus": {
+  "pos": "n",
+  "pl": "focuses",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "industry": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "industrial"
+   ]
+  ],
+  "pl": "industries",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "profound": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "profoundly"
+   ]
+  ],
+  "cl": [
+   [
+    "The book ___ changed my view.",
+    "profoundly",
+    "profound"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "concentrate": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "concentration"
+   ],
+   [
+    "v",
+    "concentrating"
+   ]
+  ],
+  "past": "concentrated",
+  "cl": [
+   [
+    "Noise makes ___ difficult.",
+    "concentration",
+    "concentrate"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "concentrated"
+ },
+ "container": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "contain"
+   ]
+  ],
+  "pl": "containers",
+  "cl": [
+   [
+    "Put the rice in a ___.",
+    "container",
+    "contain"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "cooperate": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "cooperation"
+   ],
+   [
+    "v",
+    "cooperating"
+   ],
+   [
+    "adj",
+    "cooperative"
+   ]
+  ],
+  "past": "cooperated",
+  "cl": [
+   [
+    "The project needs close ___.",
+    "cooperation",
+    "cooperate"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "cooperated"
+ },
+ "plantation": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "plant"
+   ]
+  ],
+  "pl": "plantations",
+  "cl": [
+   [
+    "Local ___ welcome visitors in the picking season.",
+    "plantations",
+    "plantation"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "workshop": {
+  "pos": "n",
+  "pl": "workshops",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "entrepreneur": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "entrepreneurial"
+   ]
+  ],
+  "pl": "entrepreneurs",
+  "cl": [
+   [
+    "Young ___ open tea shops across the city.",
+    "entrepreneurs",
+    "entrepreneur"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "host": {
+  "pos": "n",
+  "pl": "hosts",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "challenge": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "challenging"
+   ]
+  ],
+  "pl": "challenges",
+  "cl": [
+   [
+    "He ___ my idea in the meeting.",
+    "challenged",
+    "challenge"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "recreate": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "recreating"
+   ]
+  ],
+  "past": "recreated",
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "recreated"
+ },
+ "content": {
+  "pos": "n",
+  "pl": "contents",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "temporarily": {
+  "pos": "adv",
+  "wf": [
+   [
+    "adj",
+    "temporary"
+   ]
+  ],
+  "cl": [
+   [
+    "The office is ___ closed.",
+    "temporarily",
+    "temporary"
+   ]
+  ],
+  "pos_all": [
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "lockdown": {
+  "pos": "n",
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "scroll": {
+  "pos": "n",
+  "pl": "scrolls",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "blend": {
+  "pos": "n",
+  "pl": "blends",
+  "cl": [
+   [
+    "She ___ the fruit with milk.",
+    "blended",
+    "blend"
+   ],
+   [
+    "The exhibition ___ food art with traditional painting.",
+    "blends",
+    "blend"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "participate": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "participating"
+   ]
+  ],
+  "past": "participated",
+  "cl": [
+   [
+    "Class ___ is part of the grade.",
+    "participation",
+    "participate"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "participated"
+ },
+ "access": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "accessible"
+   ]
+  ],
+  "pl": "accesses",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "catalog": {
+  "pos": "n",
+  "pl": "catalogs",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "select": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "v",
+    "selecting"
+   ],
+   [
+    "adj",
+    "selective"
+   ]
+  ],
+  "past": "selected",
+  "cl": [
+   [
+    "The coach ___ five players last week.",
+    "selected",
+    "select"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "selected"
+ },
+ "category": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "categorize"
+   ]
+  ],
+  "pl": "categories",
+  "cl": [
+   [
+    "The books are sorted into three ___.",
+    "categories",
+    "category"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "upload": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "uploading"
+   ]
+  ],
+  "past": "uploaded",
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "uploaded"
+ },
+ "creation": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "create"
+   ],
+   [
+    "adj",
+    "creative"
+   ],
+   [
+    "adv",
+    "creatively"
+   ]
+  ],
+  "pl": "creations",
+  "cl": [
+   [
+    "Visitors admire photos of their colourful ___.",
+    "creations",
+    "creation"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "vote": {
+  "pos": "n",
+  "pl": "votes",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "pastry": {
+  "pos": "n",
+  "pl": "pastries",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "tangible": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "tangibly"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "ignore": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "ignorance"
+   ],
+   [
+    "v",
+    "ignoring"
+   ],
+   [
+    "adj",
+    "ignorant"
+   ]
+  ],
+  "past": "ignored",
+  "cl": [
+   [
+    "___ a friend's message is not a good habit.",
+    "ignoring",
+    "ignore"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "ignored"
+ },
+ "regard": {
+  "pos": "n",
+  "wf": [
+   [
+    "adv",
+    "regardless"
+   ]
+  ],
+  "plural_ok": false,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "representative": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "represent"
+   ]
+  ],
+  "pl": "representatives",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "combination": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "combine"
+   ]
+  ],
+  "pl": "combinations",
+  "cl": [
+   [
+    "She ___ the two colors.",
+    "combined",
+    "combine"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "realistic": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "reality"
+   ],
+   [
+    "adv",
+    "realistically"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "philosophy": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "philosophical"
+   ]
+  ],
+  "pl": "philosophies",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "spiritual": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "spirit"
+   ],
+   [
+    "adv",
+    "spiritually"
+   ]
+  ],
+  "cl": [
+   [
+    "The place is ___ important.",
+    "spiritually",
+    "spiritual"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "chant": {
+  "pos": "n",
+  "pl": "chants",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "sorrow": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "sorrowful"
+   ]
+  ],
+  "pl": "sorrows",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "genuine": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "genuinely"
+   ]
+  ],
+  "cl": [
+   [
+    "He was ___ sorry.",
+    "genuinely",
+    "genuine"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "lonely": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "loneliness"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "imagination": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "imagine"
+   ],
+   [
+    "adj",
+    "imaginative"
+   ],
+   [
+    "adv",
+    "imaginatively"
+   ]
+  ],
+  "pl": "imaginations",
+  "cl": [
+   [
+    "Children have rich ___.",
+    "imagination",
+    "imagine"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "striking": {
+  "pos": "adj",
+  "wf": [
+   [
+    "v",
+    "strike"
+   ],
+   [
+    "adv",
+    "strikingly"
+   ]
+  ],
+  "cl": [
+   [
+    "The two houses are ___ different.",
+    "strikingly",
+    "striking"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "imagery": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "imagine"
+   ]
+  ],
+  "pl": "imageries",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "liquor": {
+  "pos": "n",
+  "pl": "liquors",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "wealth": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "wealthy"
+   ],
+   [
+    "adv",
+    "wealthily"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "poverty": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "poor"
+   ]
+  ],
+  "plural_ok": false,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "force": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "enforce"
+   ],
+   [
+    "adj",
+    "forceful"
+   ]
+  ],
+  "pl": "forces",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "drown": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "drowning"
+   ]
+  ],
+  "past": "drowned",
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "drowned"
+ },
+ "embrace": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "embracing"
+   ]
+  ],
+  "past": "embraced",
+  "cl": [
+   [
+    "They ___ after the long argument.",
+    "embraced",
+    "embrace"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "embraced"
+ },
+ "reflection": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "reflect"
+   ],
+   [
+    "adj",
+    "reflective"
+   ]
+  ],
+  "cl": [
+   [
+    "The lake gave a clear ___ of the sky.",
+    "reflection",
+    "reflect"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "merge": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "merger"
+   ],
+   [
+    "v",
+    "merging"
+   ]
+  ],
+  "past": "merged",
+  "cl": [
+   [
+    "The two companies ___ last year.",
+    "merged",
+    "merge"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "merged"
+ },
+ "extraordinary": {
+  "pos": "adj",
+  "wf": [
+   [
+    "adv",
+    "extraordinarily"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "desert": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "deserting"
+   ],
+   [
+    "v",
+    "deserted"
+   ]
+  ],
+  "pos_all": [
+   "n",
+   "v",
+   "adj"
+  ],
+  "plural_ok": true,
+  "plural_q_ok": false,
+  "verb_ok": false,
+  "pl": "deserts"
+ },
+ "financial": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "finance"
+   ],
+   [
+    "adv",
+    "financially"
+   ]
+  ],
+  "cl": [
+   [
+    "The project is ___ supported.",
+    "financially",
+    "financial"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "status": {
+  "pos": "n",
+  "pl": "statuses",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "gallery": {
+  "pos": "n",
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "mainland": {
+  "pos": "n",
+  "plural_ok": false,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "market": {
+  "pos": "n",
+  "pl": "markets",
+  "cl": [
+   [
+    "It is now one of the three global art ___.",
+    "markets",
+    "market"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "seize": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "seizure"
+   ],
+   [
+    "v",
+    "seizing"
+   ]
+  ],
+  "past": "seized",
+  "cl": [
+   [
+    "The police ___ the goods.",
+    "seized",
+    "seize"
+   ],
+   [
+    "She ___ the chance to learn from him.",
+    "seized",
+    "seize"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "seized"
+ },
+ "festival": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "festive"
+   ]
+  ],
+  "pl": "festivals",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "showcase": {
+  "pos": "n",
+  "pl": "showcases",
+  "cl": [
+   [
+    "The gallery ___ talent from young local artists.",
+    "showcases",
+    "showcase"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "auction": {
+  "pos": "n",
+  "pl": "auctions",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "flourishing": {
+  "pos": "adj",
+  "wf": [
+   [
+    "v",
+    "flourish"
+   ]
+  ],
+  "cl": [
+   [
+    "The business ___ after the move.",
+    "flourished",
+    "flourish"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "landmark": {
+  "pos": "n",
+  "pl": "landmarks",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "feedback": {
+  "pos": "n",
+  "plural_ok": false,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "dedicated": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "dedication"
+   ],
+   [
+    "v",
+    "dedicate"
+   ]
+  ],
+  "cl": [
+   [
+    "She ___ her life to music.",
+    "dedicated",
+    "dedicate"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "visual": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "vision"
+   ],
+   [
+    "v",
+    "visualize"
+   ],
+   [
+    "adv",
+    "visually"
+   ]
+  ],
+  "cl": [
+   [
+    "The story is ___ told.",
+    "visually",
+    "visual"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "curatorial": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "curator"
+   ],
+   [
+    "v",
+    "curate"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "perspective": {
+  "pos": "n",
+  "pl": "perspectives",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "adj"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "promote": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "promotion"
+   ],
+   [
+    "v",
+    "promoting"
+   ]
+  ],
+  "past": "promoted",
+  "cl": [
+   [
+    "She got a ___ last month.",
+    "promotion",
+    "promote"
+   ]
+  ],
+  "pos_all": [
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "promoted"
+ },
+ "appreciation": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "appreciate"
+   ],
+   [
+    "adj",
+    "appreciative"
+   ]
+  ],
+  "pl": "appreciations",
+  "cl": [
+   [
+    "He showed his ___ with a gift.",
+    "appreciation",
+    "appreciate"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "location": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "locate"
+   ],
+   [
+    "adj",
+    "local"
+   ]
+  ],
+  "pl": "locations",
+  "cl": [
+   [
+    "The ___ of the school is convenient.",
+    "location",
+    "locate"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "volcano": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "volcanic"
+   ]
+  ],
+  "pl": "volcanoes",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "savanna": {
+  "pos": "n",
+  "pl": "savannas",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "buffalo": {
+  "pos": "n",
+  "pl": "buffalos",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "peacock": {
+  "pos": "n",
+  "pl": "peacocks",
+  "cl": [
+   [
+    "___ and eagles can be spotted near the lake.",
+    "peacocks",
+    "peacock"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "eagle": {
+  "pos": "n",
+  "pl": "eagles",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "climate": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "climatic"
+   ]
+  ],
+  "pl": "climates",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "dry": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "dryness"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n",
+   "v"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "completely": {
+  "pos": "adv",
+  "wf": [
+   [
+    "n",
+    "completion"
+   ],
+   [
+    "adj",
+    "complete"
+   ]
+  ],
+  "cl": [
+   [
+    "They ___ the work on time.",
+    "completed",
+    "complete"
+   ]
+  ],
+  "pos_all": [
+   "adv"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "bored": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "boredom"
+   ],
+   [
+    "v",
+    "bore"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "neighbourhood": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "neighbouring"
+   ]
+  ],
+  "pl": "neighbourhoods",
+  "plural_ok": true,
+  "pos_all": [
+   "n"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "rude": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "rudeness"
+   ],
+   [
+    "adv",
+    "rudely"
+   ]
+  ],
+  "cl": [
+   [
+    "He spoke ___ to the guest.",
+    "rudely",
+    "rude"
+   ]
+  ],
+  "pos_all": [
+   "adj"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "aggressive": {
+  "pos": "adj",
+  "wf": [
+   [
+    "n",
+    "aggression"
+   ],
+   [
+    "adv",
+    "aggressively"
+   ]
+  ],
+  "pos_all": [
+   "adj",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "guard": {
+  "pos": "n",
+  "pl": "guards",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "rob": {
+  "pos": "n",
+  "cl": [
+   [
+    "They ___ the bank last night.",
+    "robbed",
+    "rob"
+   ]
+  ],
+  "plural_ok": false,
+  "v3": "robs",
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "offer": {
+  "pos": "v",
+  "wf": [
+   [
+    "n",
+    "offering"
+   ],
+   [
+    "v",
+    "offering"
+   ]
+  ],
+  "past": "offered",
+  "cl": [
+   [
+    "He ___ me a seat.",
+    "offered",
+    "offer"
+   ],
+   [
+    "Each of us was ___ a stick for protection.",
+    "offered",
+    "offer"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "offered"
+ },
+ "ranger": {
+  "pos": "n",
+  "pl": "rangers",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "lift": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "lifting"
+   ]
+  ],
+  "past": "lifted",
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "lifted"
+ },
+ "sunset": {
+  "pos": "n",
+  "pl": "sunsets",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "approach": {
+  "pos": "n",
+  "pl": "approaches",
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": true,
+  "verb_ok": false
+ },
+ "quicken": {
+  "pos": "v",
+  "wf": [
+   [
+    "v",
+    "quickening"
+   ],
+   [
+    "adj",
+    "quick"
+   ]
+  ],
+  "past": "quickened",
+  "cl": [
+   [
+    "We ___ our steps before the light faded.",
+    "quickened",
+    "quicken"
+   ]
+  ],
+  "pos_all": [
+   "v",
+   "n"
+  ],
+  "plural_ok": false,
+  "plural_q_ok": false,
+  "verb_ok": true,
+  "pp": "quickened"
+ },
+ "comfort": {
+  "pos": "n",
+  "wf": [
+   [
+    "adj",
+    "comfortable"
+   ],
+   [
+    "adv",
+    "comfortably"
+   ]
+  ],
+  "pl": "comforts",
+  "cl": [
+   [
+    "She ___ the crying child.",
+    "comforted",
+    "comfort"
+   ]
+  ],
+  "plural_ok": true,
+  "pos_all": [
+   "n",
+   "v"
+  ],
+  "plural_q_ok": false,
+  "verb_ok": false
+ },
+ "excitement": {
+  "pos": "n",
+  "wf": [
+   [
+    "v",
+    "excite"
+   ],
+   [
+    "adj",
+    "excited"
+   ],
+   [
+    "adj",
+    "exciting"
+   ]
+  ],
+  "cl": [
+   [
+    "The news caused great ___.",
+    "excitement",
+    "excite"
+   ]
+  ],
+  "pos_all": [
+   "n"
+  ],
+  "plural_ok": true,
+  "plural_q_ok": false,
+  "verb_ok": false,
+  "pl": "excitements"
+ }
+}

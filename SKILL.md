@@ -1,6 +1,6 @@
 ---
 name: word-fighter
-description: 把一份英语词表（Word .docx / Markdown .md / TXT / CSV / JSON）一键生成为《单词拳皇》双人同屏抢答 PK 的单文件 HTML 游戏。用于课堂复习、寒假讲义配套、单词默写比赛；输出可直接双击打开、投屏、发班级群，无需服务器与联网。当用户提到「单词拳皇」「单词 PK 游戏」「把词表做成拳皇游戏」「双人抢答课件」时使用。
+description: 把一份英语词表（Word .docx / Markdown .md / TXT / CSV / JSON）一键生成为《单词拳皇》单文件 HTML 游戏：支持单人挑战 AI（三档难度）与双人同屏抢答，含七种题型、整册/主题整体测试和三档在线排行榜。用于课堂复习、寒假讲义配套、单词默写比赛；输出可直接双击打开、投屏、发班级群，无需服务器。当用户提到「单词拳皇」「单词 PK 游戏」「把词表做成拳皇游戏」「双人抢答课件」「单词拳皇排行榜」时使用。
 ---
 
 # 单词拳皇 Word Fighter
@@ -56,14 +56,16 @@ python3 scripts/build.py --words "Unit1 词汇.docx" --out 单词拳皇_Unit1.ht
 
 ### 第 4.5 步 · 拓展题型（可选）
 
-模板除英译中 / 中译英外，还支持三种词形题，**只在「自动」方向下混入**：
+模板除英译中 / 中译英外，还支持五种词形题，可在设置页按题型勾选：
 
 | 题型 | 数据字段 | 例子 |
 | --- | --- | --- |
-| 词性转换 | `wf` | difference → different |
+| 词性转换 | `wf` | success → succeed（选项为同词族的 successful / succeed / successfully / success） |
 只考直接派生；同词性、同词性多答案、动词加 -ly 的假派生（如 tighten → tightly）会被过滤。
 
 | 名词复数 | `pl` | policy → policies |
+| 动词过去式 | `past` | trap → trapped |
+| 动词过去分词 | `pp` | prove → proven |
 | 语法填空 | `cl` | There is a clear ___ between the two plans.（different）→ difference |
 
 这些答案不在词表里，需要 Agent 按词表生成一份 `wordlab.json`：
