@@ -1,0 +1,28 @@
+name: Sync menu build
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-menu-build.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch local build and commit
+        env:
+          TPL_URL: "https://dataloom-umajvslz.feishucdn.com/5576061794/bucket_aadlb2tdys4aw/1883911229285699.html?sign=1796641370-45f5b128cc-b4e4eca797dd4dd181619d1d26398113-71be3d307fa2acb524b00e1fef7885c5"
+          ASSET_URL: "https://dataloom-umajvslz.feishucdn.com/5576061794/bucket_aadlb2tdys4aw/1883911231402010.html?sign=1796641370-59986f1be2-b4e4eca797dd4dd181619d1d26398113-dea749477a211d383004250f3f1f162d"
+          DOCS_URL: "https://dataloom-umajvslz.feishucdn.com/5576061794/bucket_aadlb2tdys4aw/1883911231009876.html?sign=1796641371-06be134202-b4e4eca797dd4dd181619d1d26398113-8dd995a48d8378a3980918c759db473f"
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 "$TPL_URL" -o templates/game.html
+          curl -L --fail --retry 3 "$ASSET_URL" -o assets/word-king.template.html
+          curl -L --fail --retry 3 "$DOCS_URL" -o docs/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add templates/game.html assets/word-king.template.html docs/index.html
+          git rm .github/workflows/sync-menu-build.yml
+          git commit -m "feat: add in-battle pause menu (resume / restart / home)"
+          git push
