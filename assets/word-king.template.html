@@ -173,6 +173,8 @@ body.page-leaving .screen.active{opacity:0;pointer-events:none}
 .type-chips button{padding:6px 11px;border:1px solid rgba(168,85,247,.45);border-radius:999px;background:rgba(109,40,217,.22);color:#E9D9FF;font-size:12px;font-weight:700;}
 .type-chips button.on{border-color:var(--gold);background:rgba(255,201,60,.12);color:var(--gold);}
 .type-chips button.off{opacity:.38;text-decoration:line-through;}
+.type-chips button.locked{opacity:.35;text-decoration:line-through;border-style:dashed;}
+.type-tip{margin-top:5px;font-size:10px;line-height:1.45;color:var(--muted);}
 .unit-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--gold);background:rgba(36,21,57,.5);border-radius:0 7px 7px 0;}
 .unit-summary-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:2px;}
 .unit-summary-name{font-size:15px;font-weight:900;color:var(--ink);}
@@ -1409,6 +1411,7 @@ td.a{color:var(--gold);}
   <div class="type-panel">
     <div class="type-head"><label>本局题型</label><span>题量 ≥ 7 时，所有已选题型都会出现</span></div>
     <div id="typeChips" class="type-chips"></div>
+    <div class="type-tip" id="typeTip">未连接 AI：只出英译中 / 中译英；其余题型需先在右下角开启 AI 出题</div>
   </div>
 
   <div class="setup-tips">
@@ -4421,6 +4424,15 @@ async function handleFile(file){
    WORD FIGHTER V2 · 单人 AI / 七题型 / 主题整体测试 / 关卡榜
    ============================================================ */
 const WF_TYPES = ["en2cn","cn2en","deriv","plural","past","pp","cloze"];
+// 词形、语法类题目只能由 AI 出；本地只出英译中 / 中译英，避免本地规则生成错题。
+const WF_AI_ONLY_TYPES = ["deriv","plural","past","pp","cloze"];
+function wfAiReady(){
+  try{
+    if(typeof VocabAIQ==="undefined") return false;
+    const s=VocabAIQ.status(), c=s&&s.config||{};
+    return !!(s&&s.enabled&&c.endpoint&&c.apiKey&&!/^mock:\/\//i.test(c.endpoint));
+  }catch(e){ return false; }
+}
 const WF_TYPE_META = {
   en2cn:{label:"英译中", hint:"选出正确的中文释义"},
   cn2en:{label:"中译英", hint:"选出正确的英文"},
@@ -4864,10 +4876,19 @@ function wfTypeReady(unit,type){
   S.readyCache[key]=ok;
   return ok;
 }
+function wfVisibleTypeCount(unit){
+  const aiOn=wfAiReady();
+  return WF_TYPES.filter(t=>wfTypeReady(unit,t)&&(aiOn||WF_AI_ONLY_TYPES.indexOf(t)<0)).length;
+}
+function wfDirTip(){
+  if(cfg.dir!=="auto") return "固定方向只考互译";
+  return wfAiReady()?"自动＝互译 + AI 词形题混合":"未连 AI：只出英译中 / 中译英";
+}
 function wfAllowedTypes(unit){
   if(unit.kind!=="en") return ["en2cn"];
   if(cfg.dir==="en2cn"||cfg.dir==="cn2en") return [cfg.dir];
-  return WF_TYPES.filter(t=>cfg.types.includes(t) && wfTypeReady(unit,t));
+  const aiOn=wfAiReady();
+  return WF_TYPES.filter(t=>cfg.types.includes(t) && wfTypeReady(unit,t) && (aiOn || WF_AI_ONLY_TYPES.indexOf(t)<0));
 }
 function wfPickCandidate(unit,type){
   const words=wfUnitWords(unit);
@@ -5063,11 +5084,18 @@ makeQuestion = function(unit){
     return {stem:it.en,ans,opts,type:"en2cn",hint:"选出正确的中文释义"};
   }
   const allowed=wfAllowedTypes(unit);
+  const aiTypes=allowed.filter(t=>WF_AI_ONLY_TYPES.indexOf(t)>=0);
+  // 词形/语法题只从 AI 题池取；AI 不可用或题池空时，回退到英译中 / 中译英。
+  if(aiTypes.length && wfAiReady() && window.__wkAI && (aiTypes.length===allowed.length || Math.random()<0.4)){
+    const q=window.__wkAI.take(aiTypes);
+    if(q) return q;
+  }
+  const localAllowed=allowed.filter(t=>WF_AI_ONLY_TYPES.indexOf(t)<0);
   if(!S.typeQueue || !S.typeQueue.length){
-    S.typeQueue=shuffle(allowed.filter(t=>wfTypeReady(unit,t)));
+    S.typeQueue=shuffle(localAllowed.filter(t=>wfTypeReady(unit,t)));
   }
   for(let tries=0;tries<14;tries++){
-    if(!S.typeQueue.length) S.typeQueue=shuffle(allowed.filter(t=>wfTypeReady(unit,t)));
+    if(!S.typeQueue.length) S.typeQueue=shuffle(localAllowed.filter(t=>wfTypeReady(unit,t)));
     const type=S.typeQueue.pop();
     if(!type) break;
     const it=wfPickCandidate(unit,type);
@@ -5142,7 +5170,7 @@ function wfRenderUnits(){
     const b=document.createElement("button");
     b.className="unit-card"+(u.whole?" whole":"")+(cfg.unitId===u.id?" on":"");
     const n=wfWordCount(u);
-    const types=WF_TYPES.filter(t=>wfTypeReady(u,t)).length;
+    const types=wfVisibleTypeCount(u);
     const kicker=u.whole?(themeMode?"THEME MIX":"BOOK MIX"):(themeMode?"LESSON":"UNIT");
     const meta=wfUnitMeta(u);
     b.innerHTML=`<div class="uc-kicker">${kicker}</div>
@@ -5161,7 +5189,7 @@ function wfRenderUnits(){
   const btn=$("toSetupBtn"), hint=$("selectHint");
   if(btn) btn.disabled=!sel;
   if(hint){
-    if(sel) hint.textContent=wfUnitTitle(sel)+" · "+wfWordCount(sel)+" 个词条 · "+WF_TYPES.filter(t=>wfTypeReady(sel,t)).length+" 种题型";
+    if(sel) hint.textContent=wfUnitTitle(sel)+" · "+wfWordCount(sel)+" 个词条 · "+wfVisibleTypeCount(sel)+" 种题型";
     else hint.textContent=themeMode?"请选择一个课时，或整个主题混合":"请选择一个单元，或整册混合";
   }
   if($("selectSub") && cfg.book){
@@ -5192,7 +5220,7 @@ function wfRenderSetup(){
   if($("setupCrumb")) $("setupCrumb").textContent=wfSetupCrumb(u);
   if($("setupModeBadge")) $("setupModeBadge").textContent=cfg.players===1?"单人挑战 · "+WF_AI[cfg.aiLevel].label:"双人同屏";
   if($("setupUnitName")) $("setupUnitName").textContent=u.whole?(wfIsThemeBook(u.book)?"整个主题混合":"整册混合"):(String(u.name||"").includes("·")?u.name:wfUnitTitle(u));
-  if($("setupUnitMeta")) $("setupUnitMeta").textContent=wfWordCount(u)+" 个词条 · "+WF_TYPES.filter(t=>wfTypeReady(u,t)).length+" 种题型";
+  if($("setupUnitMeta")) $("setupUnitMeta").textContent=wfWordCount(u)+" 个词条 · "+wfVisibleTypeCount(u)+" 种题型";
   if($("setupFootHint")) $("setupFootHint").textContent=cfg.players===1?"单人挑战 · 答对推进关卡 · 看你能打到第几关":"双人同屏 · 先答对者出招 · 连对攒满必杀";
   if($("p1Name")){
     $("p1Name").value=WFUser.userName()||$("p1Name").value||"玩家一";
@@ -5205,7 +5233,7 @@ function wfRenderSetup(){
   }
   if($("changeUnitBtn")) $("changeUnitBtn").textContent=wfIsThemeBook(u.book)?"更换课时":"更换单元";
   if($("modeTip")) $("modeTip").textContent=cfg.players===1?"AI 会和你抢答":"先答对者出招";
-  if($("dirTip")) $("dirTip").textContent=cfg.dir==="auto"?"自动＝7 种题型混合":"固定方向只考互译";
+  if($("dirTip")) $("dirTip").textContent=wfDirTip();
   wfRenderTypeChips();
   wfRenderRoster();
   wfRenderVs();
@@ -5213,14 +5241,24 @@ function wfRenderSetup(){
 }
 function wfRenderTypeChips(){
   const box=$("typeChips"); if(!box) return;
+  const aiOn=wfAiReady();
+  if(!aiOn){
+    cfg.types=cfg.types.filter(t=>WF_AI_ONLY_TYPES.indexOf(t)<0);
+    if(!cfg.types.length) cfg.types=["en2cn"];
+  }
   box.innerHTML="";
+  if($("typeTip")) $("typeTip").textContent=aiOn
+    ? "已连接 AI：词性转换、复数、过去式、过去分词、语法填空由 AI 出题"
+    : "未连接 AI：只出英译中 / 中译英；其余题型需先在右下角开启 AI 出题";
   WF_TYPES.forEach(t=>{
     const b=document.createElement("button");
+    const needAI=WF_AI_ONLY_TYPES.indexOf(t)>=0 && !aiOn;
     b.type="button"; b.dataset.type=t;
-    b.className=cfg.types.includes(t)?"on":"off";
+    b.className=(cfg.types.includes(t)?"on":"off")+(needAI?" locked":"");
     b.textContent=WF_TYPE_META[t].label;
-    b.title=WF_TYPE_META[t].hint;
+    b.title=needAI?"需先开启 AI 出题":WF_TYPE_META[t].hint;
     b.addEventListener("click",()=>{
+      if(needAI){ notice("请先开启 AI 出题"); return; }
       const on=cfg.types.includes(t);
       if(on && cfg.types.length<=1) return;
       cfg.types=on?cfg.types.filter(x=>x!==t):cfg.types.concat(t);
@@ -5229,6 +5267,7 @@ function wfRenderTypeChips(){
     box.appendChild(b);
   });
 }
+window.addEventListener('vocabaiqchange', function(){ if(S&&S.screen==='setup'&&typeof wfRenderTypeChips==='function') wfRenderTypeChips(); });
 function wfRenderRoster(){
   const box=$("roster"); if(!box) return;
   box.innerHTML="";
@@ -5361,6 +5400,7 @@ startMatch=function(){
   }
   S.typeQueue=[]; S.recent=[]; S.readyCache={}; S.submitted=false; S.startedAt=Date.now(); S.stage=0;
   S.unitMeta=wfUnitMeta(u);
+  if(window.__wkAI) window.__wkAI.start(u);
   wfStartBase();
   if(cfg.players===1){
     S.p2.name="AI · "+WF_AI[cfg.aiLevel].label;
@@ -5629,7 +5669,7 @@ if($("dirSeg")) $("dirSeg").addEventListener("click",e=>{
   const b=e.target.closest("button[data-dir]"); if(!b) return;
   cfg.dir=b.dataset.dir;
   [...$("dirSeg").children].forEach(x=>x.classList.toggle("on",x===b));
-  if($("dirTip")) $("dirTip").textContent=cfg.dir==="auto"?"自动＝7 种题型混合":"固定方向只考互译";
+  if($("dirTip")) $("dirTip").textContent=wfDirTip();
 });
 if($("modeSeg")) $("modeSeg").addEventListener("click",e=>{
   const b=e.target.closest("button[data-mode]"); if(!b) return;
@@ -5785,7 +5825,7 @@ $("resultBg").src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZg
   var ctx=null, pool=[], used=0, generated=0, inflight=0, lastError='', retryAt=0, seq=0;
   var usedWords={}, btn=null, modal=null, statusEl=null;
 
-  function saveCfg(){writeJSON(CFG_KEY,cfg); updateBtn();}
+  function saveCfg(){writeJSON(CFG_KEY,cfg); updateBtn(); try{window.dispatchEvent(new CustomEvent('vocabaiqchange'));}catch(e){}}
   function cacheKey(it){return [it.app||'',it.en||'',it.type||'',String(it.answer||'').toLowerCase()].join('|');}
   function cachePut(it,q){
     cache[cacheKey(it)]={q:q,t:Date.now()};
@@ -5821,7 +5861,8 @@ $("resultBg").src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZg
   }
   function chooseItems(n){
     if(!ctx||!ctx.words||!ctx.words.length) return [];
-    var types=ctx.types&&ctx.types.length?ctx.types:['plural','past','pp','deriv','cloze'];
+    var types=(ctx&&ctx.types)||['plural','past','pp','deriv','cloze'];
+    if(!types.length) return [];
     var pairs=[];
     ctx.words.forEach(function(w){
       if(!w||usedWords[w.en]||ctx.exclude[lower(w.en)]) return;
@@ -6079,7 +6120,7 @@ $("resultBg").src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZg
   }
 
   function start(opts){
-    ctx={app:opts&&opts.app||'app',words:normWords(opts&&opts.words||[]),types:(opts&&opts.types)||['plural','past','pp','deriv','cloze'],exclude:{}};
+    ctx={app:opts&&opts.app||'app',words:normWords(opts&&opts.words||[]),types:(opts&&Array.isArray(opts.types))?opts.types:['plural','past','pp','deriv','cloze'],exclude:{}};
     (opts&&opts.exclude||[]).forEach(function(x){ctx.exclude[lower(x)]=1;});
     pool=[];used=0;generated=0;inflight=0;usedWords={};lastError='';retryAt=0;updateBtn();
     // 先用上次校验过的缓存题
@@ -6199,8 +6240,11 @@ $("resultBg").src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZg
       try{wl=wlOf(it);}catch(_){}
       var forms=[];
       if(wl){
-        (wl.wf||[]).forEach(function(x){if(x&&x[0]&&x[1])forms.push({type:String(x[0]),word:String(x[1])});});
+        var posCn={n:'名词',v:'动词',adj:'形容词',adv:'副词'};
+        (wl.wf||[]).forEach(function(x){if(x&&x[0]&&x[1])forms.push({type:posCn[String(x[0])]||String(x[0]),word:String(x[1])});});
         if(wl.pl)forms.push({type:'复数',word:String(wl.pl)});
+        if(wl.past)forms.push({type:'过去式',word:String(wl.past)});
+        if(wl.pp)forms.push({type:'过去分词',word:String(wl.pp)});
       }
       var cloze=((wl&&wl.cl)||[]).map(function(c){
         return {sentence:String(c[0]||''),answer:String(c[1]||''),base:String(c[2]||it.en)};
@@ -6212,15 +6256,22 @@ $("resultBg").src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZg
   }
   function wkStartAi(unit){
     if(!window.VocabAIQ)return;
-    try{VocabAIQ.start({app:'word-king',words:wkAiWords(unit),types:['plural','deriv','cloze']});}catch(_){}
+    var types=(cfg.types||[]).filter(function(t){return WF_AI_ONLY_TYPES.indexOf(t)>=0;});
+    try{VocabAIQ.start({app:'word-king',words:wkAiWords(unit),types:types});}catch(_){}
   }
-  function wkTakeAi(){
+  function wkTakeAi(types){
     if(!window.VocabAIQ||!VocabAIQ.status().enabled)return null;
-    if(Math.random()>=0.35)return null;
+    var order=(types||[]).slice();
     var q=null;
-    try{q=VocabAIQ.takeAny();}catch(_){return null;}
+    if(order.length){
+      for(var i=0;i<order.length&&!q;i++){
+        try{q=VocabAIQ.take(order[i]);}catch(_){q=null;}
+      }
+    }else{
+      try{q=VocabAIQ.takeAny();}catch(_){q=null;}
+    }
     if(!q||!q.stem||!q.answer||!q.options||q.options.length<4||q.options.indexOf(q.answer)<0)return null;
-    return {stem:q.stem,ans:q.answer,opts:q.options,type:q.type,hint:q.hint||''};
+    return {stem:q.stem,ans:q.answer,opts:q.options,type:q.type,hint:q.hint||((WF_TYPE_META[q.type]||{}).hint||'')};
   }
   function syncAiBtn(){
     var b=document.getElementById('vaiqBtn');
