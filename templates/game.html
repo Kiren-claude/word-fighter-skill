@@ -656,7 +656,7 @@ body.page-leaving .screen.active{opacity:0;pointer-events:none}
   border:2px solid #4A2F73; border-radius:8px;
   color:var(--ink); font-size:clamp(14px,1.5vw,17px); font-weight:700; text-align:left;
   transition:transform .08s, border-color .12s, background .12s;
-  overflow:hidden;
+  overflow:hidden; touch-action:manipulation;
 }
 .opt::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--purple); opacity:.6;}
 .pad.right .opt{flex-direction:row-reverse; text-align:right; border-color:#3D4A78;}
@@ -2549,6 +2549,19 @@ function newRound(){
   }
 }
 
+function bindTap(el, fn) {
+  let lastPointer = 0;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    lastPointer = performance.now();
+    e.preventDefault();
+    fn(e);
+  });
+  el.addEventListener("click", (e) => {
+    if (performance.now() - lastPointer < 700) return;
+    fn(e);
+  });
+}
 function renderOptions(){
   const q=S.q;
   [1,2].forEach(side=>{
@@ -2558,7 +2571,7 @@ function renderOptions(){
       const b=document.createElement("button");
       b.className="opt"; b.type="button";
       b.innerHTML=`<span>${esc(text)}</span>`;
-      b.addEventListener("click",()=>answer(side,idx));
+      bindTap(b,()=>answer(side,idx));
       box.appendChild(b);
     });
   });
