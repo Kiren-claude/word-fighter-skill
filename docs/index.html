@@ -4669,7 +4669,7 @@ function wfPickDiff(level) {
   wfSetPlayers(1);
 }
 function wfStartMode(n) {
-  const goMode = () => n === 1 ? wfOpenDiff() : wfSetPlayers(2);
+  const goMode = () => wfSetPlayers(n);
   if (!WFUser.require(goMode)) return;
 }
 
@@ -6299,7 +6299,7 @@ function injectUI(){
   }
   function wkStartAi(unit){
     if(!window.VocabAIQ)return;
-    try{VocabAIQ.start({app:'word-king',words:wkAiWords(unit),types:['plural','deriv','cloze']});}catch(_){}
+    try{VocabAIQ.start({app:'word-king',words:wkAiWords(unit),types:['plural','deriv','past','pp','cloze']});}catch(_){}
   }
   function wkTakeAi(){
     if(!window.VocabAIQ||!VocabAIQ.status().enabled)return null;

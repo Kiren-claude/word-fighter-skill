@@ -336,7 +336,7 @@ body.page-leaving .screen.active{opacity:0;pointer-events:none}
 .hero-tile.p2 .mark{background:var(--gold); color:#2A0B00;}
 
 /* 设置项 */
-.conf{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;}
+.conf{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px;}
 .conf-box{background:rgba(27,15,46,.82); border:1px solid var(--line); border-radius:8px; padding:11px 12px;}
 .conf-box > label{display:block; font-size:11px; letter-spacing:2px; color:var(--muted); margin-bottom:8px;}
 .seg{display:flex; gap:6px; flex-wrap:wrap;}
@@ -774,7 +774,7 @@ td.a{color:var(--gold);}
 ================================================================ */
 @media (max-width:1120px){
   .roster{grid-template-columns:repeat(5,1fr);}
-  .conf{grid-template-columns:repeat(3,1fr);}
+  .conf{grid-template-columns:repeat(2,1fr);}
   .hud{grid-template-columns:1fr 96px 1fr;}
   .portrait{width:52px;height:52px;flex-basis:52px;}
   .timer{font-size:44px;}
@@ -1160,7 +1160,7 @@ td.a{color:var(--gold);}
   <div class="diff-sheet">
     <button class="diff-close" id="diffClose" type="button" aria-label="关闭">×</button>
     <div class="diff-kicker">SOLO CHALLENGE · STEP 1</div>
-    <h3>先选 AI 难度</h3>
+    <h3>开始挑战</h3>
     <p>三档 AI 的反应速度和正确率不同，各自有独立排行榜。选完直接挑主题 / 课时。</p>
     <div class="diff-grid">
       <button class="diff-opt easy" data-ai="easy" type="button">
@@ -1224,7 +1224,7 @@ td.a{color:var(--gold);}
         <div class="logo-tag">KOF STYLE · 2026 WINTER CAMP</div>
         <h1>单词拳皇<em>WORD FIGHTER</em></h1>
         <p id="homeSubtitle">__WORD_FIGHTER_SUBTITLE__</p>
-        <div class="logo-chips"><span>7 种题型</span><span>AI 三档难度</span><span>在线关卡榜</span></div>
+        <div class="logo-chips"><span>7 种题型</span><span>AI 解锁题型</span><span>在线关卡榜</span></div>
       </div>
       <div class="top-tools home-tools">
         <button id="userChip" class="user-chip" type="button" title="注册 / 切换玩家">
@@ -1244,7 +1244,7 @@ td.a{color:var(--gold);}
     <div class="home-hero">
       <div class="home-kicker">SELECT YOUR BATTLE</div>
       <h2>今天，怎么打？</h2>
-      <p>单人挑战 AI，先选难度再选单元；双人同屏，叫上同学一决高下。</p>
+      <p>单人挑战 AI，选单元直接开战；双人同屏，叫上同学一决高下。</p>
     </div>
 
     <div class="home-roster">
@@ -1258,7 +1258,7 @@ td.a{color:var(--gold);}
         <div class="mc-body">
           <div class="mc-kicker">SOLO CHALLENGE</div>
           <div class="mc-title">单人挑战</div>
-          <div class="mc-sub">先选 AI 难度 · 再选单元</div>
+          <div class="mc-sub">选单元 · 直接开战</div>
           <span class="mc-cta">开始挑战 <i>›</i></span>
         </div>
       </button>
@@ -1346,7 +1346,7 @@ td.a{color:var(--gold);}
       <div class="logo-tag">KOF STYLE · 2026 WINTER CAMP</div>
       <h1>单词拳皇<em>WORD FIGHTER</em></h1>
       <p>__WORD_FIGHTER_SUBTITLE__</p>
-      <div class="logo-chips"><span>7 种题型</span><span>AI 三档难度</span><span>在线关卡榜</span></div>
+      <div class="logo-chips"><span>7 种题型</span><span>AI 解锁题型</span><span>在线关卡榜</span></div>
     </div>
     <div class="top-tools">
       <button id="toAdminBtn" class="btn-ghost">题库后台</button>
@@ -1389,15 +1389,6 @@ td.a{color:var(--gold);}
       <p class="dir-tip" id="modeTip">先答对者出招</p>
     </div>
     <div class="conf-box">
-      <label>答题方向</label>
-      <div class="seg" id="dirSeg">
-        <button data-dir="auto" class="on">自动</button>
-        <button data-dir="en2cn">英译中</button>
-        <button data-dir="cn2en">中译英</button>
-      </div>
-      <p class="dir-tip" id="dirTip">自动＝7 种题型混合</p>
-    </div>
-    <div class="conf-box">
       <label>初始血量</label>
       <div class="seg" id="hpSeg">
         <button data-hp="60">60</button>
@@ -1409,9 +1400,8 @@ td.a{color:var(--gold);}
   </div>
 
   <div class="type-panel">
-    <div class="type-head"><label>本局题型</label><span>题量 ≥ 7 时，所有已选题型都会出现</span></div>
+    <div class="type-head"><label>本局题型</label><span id="typeHint">题量 ≥ 7 时，所有已选题型都会出现</span></div>
     <div id="typeChips" class="type-chips"></div>
-    <div class="type-tip" id="typeTip">未连接 AI：只出英译中 / 中译英；其余题型需先在右下角开启 AI 出题</div>
   </div>
 
   <div class="setup-tips">
@@ -2400,17 +2390,11 @@ function pickExtType(wl, word){
 }
 function makeQuestion(unit){
   if(!unit.items.length) return null;
-  let it = pick(unit.items), forcedType = null;
-  if(unit.kind==="en" && cfg.dir==="auto" && Math.random()<0.4){
-    const ext = unit.items.filter(hasExt);
-    if(ext.length){
-      const cand = pick(ext), t = pickExtType(wlOf(cand), cand.en);
-      if(t){ it = cand; forcedType = t; }
-    }
-  }
+  let it = pick(unit.items);
   if(unit.kind==="en"){
     const wl = wlOf(it);
-    const type = cfg.dir==="auto" ? (forcedType || (Math.random()<0.5?"en2cn":"cn2en")) : cfg.dir;
+    const allowed = wfAllowedTypes(unit);
+    const type = allowed.length ? pick(allowed) : (Math.random()<0.5?"en2cn":"cn2en");
     const otherForms = (exclude)=>{
       const out=[];
       Object.keys(WORDLAB||{}).forEach(k=>{
@@ -4681,7 +4665,7 @@ function wfPickDiff(level) {
   wfSetPlayers(1);
 }
 function wfStartMode(n) {
-  const goMode = () => n === 1 ? wfOpenDiff() : wfSetPlayers(2);
+  const goMode = () => wfSetPlayers(n);
   if (!WFUser.require(goMode)) return;
 }
 
@@ -4897,11 +4881,15 @@ function wfDirTip(){
   if(cfg.dir!=="auto") return "固定方向只考互译";
   return wfAiReady()?"自动＝互译 + AI 词形题混合":"未连 AI：只出英译中 / 中译英";
 }
+function wfAiOn(){
+  try{ return !!(window.VocabAIQ && VocabAIQ.status && VocabAIQ.status().enabled); }catch(e){ return false; }
+}
 function wfAllowedTypes(unit){
   if(unit.kind!=="en") return ["en2cn"];
-  if(cfg.dir==="en2cn"||cfg.dir==="cn2en") return [cfg.dir];
-  const aiOn=wfAiReady();
-  return WF_TYPES.filter(t=>cfg.types.includes(t) && wfTypeReady(unit,t) && (aiOn || WF_AI_ONLY_TYPES.indexOf(t)<0));
+  const base=["en2cn","cn2en"];
+  if(!wfAiOn()) return base;
+  const chosen=WF_TYPES.filter(t=>cfg.types.includes(t) && wfTypeReady(unit,t));
+  return chosen.length?chosen:base;
 }
 function wfPickCandidate(unit,type){
   const words=wfUnitWords(unit);
@@ -5209,7 +5197,7 @@ function wfRenderUnits(){
     $("selectSub").textContent=(themeMode?`当前：${cfg.book} · 先选课时`:`当前：${cfg.book} · 先选单元`)
       +"（含"+(themeMode?"整个主题混合":"整册混合")+"）";
   }
-  if($("selectModeBadge")) $("selectModeBadge").textContent=cfg.players===1?"单人挑战 · "+WF_AI[cfg.aiLevel].label:"双人同屏";
+  if($("selectModeBadge")) $("selectModeBadge").textContent=cfg.players===1?"单人挑战":"双人同屏";
 }
 function wfSetupCrumb(u){
   if(!u) return "未选择";
@@ -5231,7 +5219,7 @@ function wfRenderSetup(){
     $("setupView").classList.toggle("players-2",cfg.players===2);
   }
   if($("setupCrumb")) $("setupCrumb").textContent=wfSetupCrumb(u);
-  if($("setupModeBadge")) $("setupModeBadge").textContent=cfg.players===1?"单人挑战 · "+WF_AI[cfg.aiLevel].label:"双人同屏";
+  if($("setupModeBadge")) $("setupModeBadge").textContent=cfg.players===1?"单人挑战":"双人同屏";
   if($("setupUnitName")) $("setupUnitName").textContent=u.whole?(wfIsThemeBook(u.book)?"整个主题混合":"整册混合"):(String(u.name||"").includes("·")?u.name:wfUnitTitle(u));
   if($("setupUnitMeta")) $("setupUnitMeta").textContent=wfWordCount(u)+" 个词条 · "+wfVisibleTypeCount(u)+" 种题型";
   if($("setupFootHint")) $("setupFootHint").textContent=cfg.players===1?"单人挑战 · 答对推进关卡 · 看你能打到第几关":"双人同屏 · 先答对者出招 · 连对攒满必杀";
@@ -5241,7 +5229,7 @@ function wfRenderSetup(){
     $("p1Name").title="排行榜使用注册昵称；点首页左上角可切换玩家";
   }
   if($("p2Name")){
-    $("p2Name").value=cfg.players===1?("AI · "+WF_AI[cfg.aiLevel].label):($("p2Name").value||"玩家二");
+    $("p2Name").value=cfg.players===1?"AI":($("p2Name").value||"玩家二");
     $("p2Name").disabled=cfg.players===1;
   }
   if($("changeUnitBtn")) $("changeUnitBtn").textContent=wfIsThemeBook(u.book)?"更换课时":"更换单元";
@@ -5254,24 +5242,22 @@ function wfRenderSetup(){
 }
 function wfRenderTypeChips(){
   const box=$("typeChips"); if(!box) return;
-  const aiOn=wfAiReady();
-  if(!aiOn){
-    cfg.types=cfg.types.filter(t=>WF_AI_ONLY_TYPES.indexOf(t)<0);
-    if(!cfg.types.length) cfg.types=["en2cn"];
-  }
+  const aiOn=wfAiOn();
+  const base=["en2cn","cn2en"];
+  const msg=aiOn?"接入 AI 后，已选题型都会出现":"未接 AI 只考中译英 / 英译中";
+  const tip=$("typeHint")||$("typeTip");
+  if(tip) tip.textContent=msg;
+  const tip2=$("typeTip"); if(tip2 && tip2!==tip) tip2.textContent=msg;
   box.innerHTML="";
-  if($("typeTip")) $("typeTip").textContent=aiOn
-    ? "已连接 AI：词性转换、复数、过去式、过去分词、语法填空由 AI 出题"
-    : "未连接 AI：只出英译中 / 中译英；其余题型需先在右下角开启 AI 出题";
   WF_TYPES.forEach(t=>{
+    const locked=!aiOn && !base.includes(t);
     const b=document.createElement("button");
-    const needAI=WF_AI_ONLY_TYPES.indexOf(t)>=0 && !aiOn;
     b.type="button"; b.dataset.type=t;
-    b.className=(cfg.types.includes(t)?"on":"off")+(needAI?" locked":"");
+    b.className=locked?"off locked":(cfg.types.includes(t)?"on":"off");
     b.textContent=WF_TYPE_META[t].label;
-    b.title=needAI?"需先开启 AI 出题":WF_TYPE_META[t].hint;
-    b.addEventListener("click",()=>{
-      if(needAI){ notice("请先开启 AI 出题"); return; }
+    b.title=locked?"接入 AI 后解锁":WF_TYPE_META[t].hint;
+    b.disabled=locked;
+    if(!locked) b.addEventListener("click",()=>{
       const on=cfg.types.includes(t);
       if(on && cfg.types.length<=1) return;
       cfg.types=on?cfg.types.filter(x=>x!==t):cfg.types.concat(t);
@@ -5309,9 +5295,9 @@ function wfRenderVs(){
   if($("vsImg1")) $("vsImg1").src=h1.img;
   if($("vsName1")) $("vsName1").textContent=h1.name;
   if($("vsImg2")) $("vsImg2").src=h2.img;
-  if($("vsName2")) $("vsName2").textContent=cfg.players===1?("AI · "+WF_AI[cfg.aiLevel].label):h2.name;
+  if($("vsName2")) $("vsName2").textContent=cfg.players===1?"AI":h2.name;
   if($("vsTag1")) $("vsTag1").textContent=cfg.players===1?"YOU":"PLAYER 1";
-  if($("vsTag2")) $("vsTag2").textContent=cfg.players===1?"AI":"PLAYER 2";
+  if($("vsTag2")) $("vsTag2").textContent=cfg.players===1?"CPU":"PLAYER 2";
 }
 function renderUnitSelect(){ /* replaced by wfRenderSetup */ }
 
@@ -5409,14 +5395,14 @@ startMatch=function(){
   cfg.unitId=u.id;
   if(cfg.players===1){
     cfg.p2.hero=cfg.p2.hero||"fox";
-    if($("p2Name")) $("p2Name").value="AI · "+WF_AI[cfg.aiLevel].label;
+    if($("p2Name")) $("p2Name").value="AI";
   }
   S.typeQueue=[]; S.recent=[]; S.readyCache={}; S.submitted=false; S.startedAt=Date.now(); S.stage=0;
   S.unitMeta=wfUnitMeta(u);
   if(window.__wkAI) window.__wkAI.start(u);
   wfStartBase();
   if(cfg.players===1){
-    S.p2.name="AI · "+WF_AI[cfg.aiLevel].label;
+    S.p2.name="AI";
     if($("name2")) $("name2").textContent=S.p2.name;
     if($("padName2")) $("padName2").textContent=S.p2.name;
     if($("fightView")) $("fightView").classList.add("players-1");
@@ -5450,7 +5436,7 @@ showResult=function(){
     if($("stUlt")) $("stUlt").textContent=p1.ult;
     if($("stHp")) $("stHp").textContent=Math.max(0,p1.hp);
     if($("stStage")) $("stStage").textContent=stage;
-    if($("resultSub")) $("resultSub").textContent=(won?"击败 AI":"被 AI 击败")+" · "+WF_AI[cfg.aiLevel].label+"难度";
+    if($("resultSub")) $("resultSub").textContent=(won?"击败 AI":"被 AI 击败");
     if($("resultRankBtn")) $("resultRankBtn").style.display="";
   }else{
     const w=winner||p1,h=heroById(w.hero);
@@ -5678,12 +5664,7 @@ if($("aiSeg")) $("aiSeg").addEventListener("click",e=>{
 });
 if($("slot1")) $("slot1").addEventListener("click",()=>{ if(cfg.players===2){ cfg.picking=1; wfRenderRoster(); } });
 if($("slot2")) $("slot2").addEventListener("click",()=>{ if(cfg.players===2){ cfg.picking=2; wfRenderRoster(); } });
-if($("dirSeg")) $("dirSeg").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-dir]"); if(!b) return;
-  cfg.dir=b.dataset.dir;
-  [...$("dirSeg").children].forEach(x=>x.classList.toggle("on",x===b));
-  if($("dirTip")) $("dirTip").textContent=wfDirTip();
-});
+
 if($("modeSeg")) $("modeSeg").addEventListener("click",e=>{
   const b=e.target.closest("button[data-mode]"); if(!b) return;
   cfg.mode=b.dataset.mode;
@@ -5730,11 +5711,7 @@ $("modeSeg").addEventListener("click",e=>{
   cfg.mode=b.dataset.mode;
   [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
 });
-$("dirSeg").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-dir]"); if(!b) return;
-  cfg.dir=b.dataset.dir;
-  [...$("dirSeg").children].forEach(x=>x.classList.toggle("on",x===b));
-});
+
 $("hpSeg").addEventListener("click",e=>{
   const b=e.target.closest("button[data-hp]"); if(!b) return;
   cfg.hp=parseInt(b.dataset.hp,10);
@@ -6275,7 +6252,7 @@ function injectUI(){
       cfg.batch=Math.max(4,Math.min(30,Number(document.getElementById('vaiqBatch').value)||12));
       cfg.maxPool=Math.max(8,Math.min(80,Number(document.getElementById('vaiqMax').value)||30));
       cfg.startAt=Math.max(2,Math.min(30,Number(document.getElementById('vaiqStart').value)||8));
-      saveCfg();close();
+      saveCfg();close();try{window.dispatchEvent(new Event('vocabaiqchange'));}catch(_){}
     };
     document.getElementById('vaiqTest').onclick=function(){
       var old=cfg.enabled,oldEndpoint=cfg.endpoint,oldKey=cfg.apiKey,oldModel=cfg.model;
