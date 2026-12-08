@@ -4870,7 +4870,7 @@ function wfAiOn(){
 function wfAllowedTypes(unit){
   if(unit.kind!=="en") return ["en2cn"];
   const base=["en2cn","cn2en"];
-  if(!wfAiOn()) return base;
+  if(!wfAiOn()){ const b=base.filter(t=>cfg.types.includes(t)); return b.length?b:base; }
   const chosen=WF_TYPES.filter(t=>cfg.types.includes(t) && wfTypeReady(unit,t));
   return chosen.length?chosen:base;
 }
