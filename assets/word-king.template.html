@@ -147,6 +147,12 @@ body.page-leaving .screen.active{opacity:0;pointer-events:none}
 .rank-stage{text-align:right;white-space:nowrap;}
 .rank-stage b{display:block;color:var(--gold);font-size:20px;line-height:1.1;}
 .rank-stage span{font-size:10px;color:var(--muted);}
+#vaiqBtn[data-state="busy"]{animation:vaiqPulse 1.4s ease-out infinite;}
+#vaiqBtn[data-state="ok"]{background:linear-gradient(135deg,#10b981,#059669)!important;border-color:rgba(16,185,129,.6)!important;}
+#vaiqBtn[data-state="err"]{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;border-color:rgba(239,68,68,.6)!important;}
+#vaiqBtn[data-state="off"]{opacity:.62;filter:grayscale(.5);}
+#vaiqBtn[data-state]{font-size:12px!important;padding:8px 12px!important;pointer-events:none;white-space:nowrap;}
+@keyframes vaiqPulse{0%{box-shadow:0 0 0 0 rgba(167,139,250,.65)}100%{box-shadow:0 0 0 14px rgba(167,139,250,0)}}
 .rank-stage .rank-del{margin-left:8px;padding:2px 7px;border-radius:6px;border:1px solid #ef4444;background:#7f1d1d33;color:#fecaca;font-size:12px;font-weight:900;cursor:pointer;vertical-align:top;}
 .rank-head-actions{display:flex;gap:8px;align-items:center;}
 .rank-empty{padding:38px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:9px;}
@@ -4445,7 +4451,7 @@ const WF_AI = {
   normal:{label:"中等", acc:.72, min:1800, max:3100},
   hard:{label:"困难", acc:.88, min:1100, max:2100}
 };
-const WF_ONLINE = {endpoint:"https://vocab-rank-tuhqhfdecj.cn-hangzhou.fcapp.run"};
+const WF_ONLINE = {endpoint:"https://vocab-rank-xxxx.cn-hangzhou.fcapp.run"};
 const WF_RANK_KEY = "wordkof.aiRank.v2";
 const WF_NAME_PREFIX = {easy:"【拳皇简单】", normal:"【拳皇中等】", hard:"【拳皇困难】"};
 
@@ -4665,7 +4671,7 @@ function wfPickDiff(level) {
   wfSetPlayers(1);
 }
 function wfStartMode(n) {
-  const goMode = () => wfSetPlayers(n);
+  const goMode = () => (n === 1 ? wfOpenDiff() : wfSetPlayers(n));
   if (!WFUser.require(goMode)) return;
 }
 
@@ -5543,7 +5549,7 @@ function wfRowHTML(r,i){
   return `<div class="rank-row${me?" me":""}">
     <div class="rank-no">${medal}</div>
     <div class="rank-who"><div class="rank-name">${esc(r.name)}</div>
-      <div class="rank-meta">${esc(wfRankUnitLabel(r.unitLabel||r.lesson))} · ${WF_AI[r.level]?WF_AI[r.level].label:r.level}难度${r.online?" · 在线":" · 本机"}${r.acc?" · 正确率 "+r.acc+"%":""}</div></div>
+      <div class="rank-meta">${esc(lvl?wfRankUnitLabel(r.unitLabel||r.lesson):"旧记录 · 未标注单元")} · ${WF_AI[r.level]?WF_AI[r.level].label:r.level}难度${r.online?" · 在线":" · 本机"}${r.acc?" · 正确率 "+r.acc+"%":""}</div></div>
     <div class="rank-stage">${stageHtml}${delHtml}</div>
   </div>`;
 }
@@ -6341,7 +6347,24 @@ function injectUI(){
     var b=document.getElementById('vaiqBtn');
     if(!b)return;
     var fighting=(typeof S!=='undefined'&&S&&S.screen==='fight');
-    b.style.display=fighting?'none':'';
+    var st=null;
+    try{ if(window.VocabAIQ) st=VocabAIQ.status(); }catch(_){}
+    var on=!!(st&&st.enabled);
+    if(!fighting){
+      b.style.display='';
+      if(b.textContent!=='⚡ AI 出题') b.textContent='⚡ AI 出题';
+      if(b.getAttribute('data-state')!==null) b.removeAttribute('data-state');
+      return;
+    }
+    b.style.display='';
+    var txt,state;
+    if(!on){ txt='⚡ AI 关'; state='off'; }
+    else if(st.error){ txt='⚡ AI 异常'; state='err'; }
+    else if(st.pool>0){ txt='⚡ AI 题目 '+st.pool; state='ok'; }
+    else if(!st.generated){ txt='⚡ AI 出题中…'; state='busy'; }
+    else { txt='⚡ AI 已用完'; state='busy'; }
+    if(b.textContent!==txt) b.textContent=txt;
+    if(b.getAttribute('data-state')!==state) b.setAttribute('data-state',state);
   }
   setInterval(syncAiBtn,400);
   window.__wkAI={words:wkAiWords,start:wkStartAi,take:wkTakeAi};
